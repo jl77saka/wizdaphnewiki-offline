@@ -1,0 +1,832 @@
+<div id="__guide_root"><div class="mw-content-ltr mw-parser-output" dir="ltr" lang="zh-Hans"><p>游戏中角色能力值分为「特性值」和「能力值」
+</p>
+<div aria-labelledby="mw-toc-heading" class="toc" id="toc" role="navigation"><input class="toctogglecheckbox" id="toctogglecheckbox" role="button" style="display:none" type="checkbox"/><div class="toctitle" dir="ltr" lang="zh-Hans"><h2 id="mw-toc-heading">目录</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#特性值"><span class="tocnumber">1</span> <span class="toctext">特性值</span></a>
+<ul>
+<li class="toclevel-2 tocsection-2"><a href="#来源"><span class="tocnumber">1.1</span> <span class="toctext">来源</span></a></li>
+<li class="toclevel-2 tocsection-3"><a href="#个体与成长率"><span class="tocnumber">1.2</span> <span class="toctext">个体与成长率</span></a>
+<ul>
+<li class="toclevel-3 tocsection-4"><a href="#个体的识别"><span class="tocnumber">1.2.1</span> <span class="toctext">个体的识别</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-5"><a href="#成长率"><span class="tocnumber">1.3</span> <span class="toctext">成长率</span></a>
+<ul>
+<li class="toclevel-3 tocsection-6"><a href="#推测说明"><span class="tocnumber">1.3.1</span> <span class="toctext">推测说明</span></a></li>
+<li class="toclevel-3 tocsection-7"><a href="#一些推论"><span class="tocnumber">1.3.2</span> <span class="toctext">一些推论</span></a></li>
+<li class="toclevel-3 tocsection-8"><a href="#更多说明"><span class="tocnumber">1.3.3</span> <span class="toctext">更多说明</span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-9"><a href="#能力值"><span class="tocnumber">2</span> <span class="toctext">能力值</span></a>
+<ul>
+<li class="toclevel-2 tocsection-10"><a href="#HP/MP/SP"><span class="tocnumber">2.1</span> <span class="toctext">HP/MP/SP</span></a>
+<ul>
+<li class="toclevel-3 tocsection-11"><a href="#HP"><span class="tocnumber">2.1.1</span> <span class="toctext">HP</span></a></li>
+<li class="toclevel-3 tocsection-12"><a href="#MP"><span class="tocnumber">2.1.2</span> <span class="toctext">MP</span></a></li>
+<li class="toclevel-3 tocsection-13"><a href="#SP"><span class="tocnumber">2.1.3</span> <span class="toctext">SP</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-14"><a href="#攻击力"><span class="tocnumber">2.2</span> <span class="toctext">攻击力</span></a></li>
+<li class="toclevel-2 tocsection-15"><a href="#命中和回避"><span class="tocnumber">2.3</span> <span class="toctext">命中和回避</span></a></li>
+<li class="toclevel-2 tocsection-16"><a href="#会心和会心回避"><span class="tocnumber">2.4</span> <span class="toctext">会心和会心回避</span></a></li>
+<li class="toclevel-2 tocsection-17"><a href="#行动速度"><span class="tocnumber">2.5</span> <span class="toctext">行动速度</span></a></li>
+<li class="toclevel-2 tocsection-18"><a href="#陷阱发现与陷阱解除"><span class="tocnumber">2.6</span> <span class="toctext">陷阱发现与陷阱解除</span></a></li>
+<li class="toclevel-2 tocsection-19"><a href="#状态耐性"><span class="tocnumber">2.7</span> <span class="toctext">状态耐性</span></a></li>
+<li class="toclevel-2 tocsection-20"><a href="#能力从特性来源对照表"><span class="tocnumber">2.8</span> <span class="toctext">能力从特性来源对照表</span></a></li>
+<li class="toclevel-2 tocsection-21"><a href="#职业系数"><span class="tocnumber">2.9</span> <span class="toctext">职业系数</span></a>
+<ul>
+<li class="toclevel-3 tocsection-22"><a href="#攻击"><span class="tocnumber">2.9.1</span> <span class="toctext">攻击</span></a></li>
+<li class="toclevel-3 tocsection-23"><a href="#防御"><span class="tocnumber">2.9.2</span> <span class="toctext">防御</span></a></li>
+<li class="toclevel-3 tocsection-24"><a href="#其他"><span class="tocnumber">2.9.3</span> <span class="toctext">其他</span></a></li>
+</ul>
+</li>
+<li class="toclevel-2 tocsection-25"><a href="#装备的加护"><span class="tocnumber">2.10</span> <span class="toctext">装备的加护</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-26"><a href="#资料"><span class="tocnumber">3</span> <span class="toctext">资料</span></a></li>
+</ul>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="特性值"><span id=".E7.89.B9.E6.80.A7.E5.80.BC"></span>特性值</h2></div>
+<p>特性值共有7种，以下为官方帮助说述的效果，具体系数参考<a href="#能力从特性来源对照表">能力从特性来源对照表</a>和<a href="#职业系数">职业系数</a>。
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>特性</th>
+<th>效果
+</th></tr>
+<tr>
+<td>力量</td>
+<td>影响攻击力和SP
+</td></tr>
+<tr>
+<td>智慧</td>
+<td>影响魔力、MP和探知
+</td></tr>
+<tr>
+<td>信仰心</td>
+<td>影响神力、抵抗、法术防御力和MP
+</td></tr>
+<tr>
+<td>生命力</td>
+<td>影响抵抗、物理防御、HP和SP
+</td></tr>
+<tr>
+<td>敏捷</td>
+<td>影响回避、陷阱回避和行动速度
+</td></tr>
+<tr>
+<td>灵巧</td>
+<td>影响命中、会心和陷阱解除
+</td></tr>
+<tr>
+<td>运</td>
+<td>影响各种行动的结束
+</td></tr></tbody></table>
+<ul><li>特性值转化出的能力值为角色的基础能力值，装备上基于百分比的加护词条只能加成基础能力值</li>
+<li>HP/MP/SP的转换效果非常微小，难以测定
+<ul><li>HP依靠<a class="guide-link" data-guide="冒险者有缘人" href="javascript:void(0)" title="冒险者有缘人">生命力的才能</a>推测，可能是5点生命力转换1HP（60级时提高6点生命力，可以增加1HP）</li></ul></li>
+<li><del class="text-gray-500">会心回避目前看，不受到特性值影响，可能是早期设定官方忘记改帮助（官方已经修复帮助）</del></li>
+<li>先制攻击发动时，将无视行动速度，由敏捷高的角色先行动</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="来源"><span id=".E6.9D.A5.E6.BA.90"></span>来源</h3></div>
+<ul><li>角色1级的特性值由角色的种族、职业、属性、性别决定，与稀有度无关
+<ul><li>可以通过<a class="guide-app-link" data-app-nav="wiki:character" href="javascript:void(0)" title="DataSearcherV2">数据搜索器</a>查看不同角色的1级属性</li>
+<li>高稀有度角色特性值成长较高</li></ul></li>
+<li>角色注册时还有额外的奖励点数可供自由分配，奖励点数在获取角色时确定，官方公布的几率如下：</li></ul>
+<table class="wikitable text-center">
+<tbody><tr>
+<th class="w-16">点数</th>
+<th class="w-16">几率
+</th></tr>
+<tr>
+<td>5</td>
+<td>32.5%
+</td></tr>
+<tr>
+<td>6</td>
+<td>27.5%
+</td></tr>
+<tr>
+<td>7</td>
+<td>20%
+</td></tr>
+<tr>
+<td>8</td>
+<td>15%
+</td></tr>
+<tr>
+<td>9</td>
+<td>4%
+</td></tr>
+<tr>
+<td>10</td>
+<td>1%
+</td></tr></tbody></table>
+<ul><li>特性值主要依靠角色等级提升来提升，部分装备也可能会提升特性值
+<ul><li>特性值的成长率也有一定随机，极端情况下，同一个角色升到满级，主要的特性值能有10点以上的偏差</li></ul></li>
+<li>每次晋阶会提升所有特性值1点</li>
+<li><a class="guide-link" data-guide="冒险者有缘人" href="javascript:void(0)" title="冒险者有缘人">冒险者缘</a>提供的才能技能可以提升特性值</li>
+<li><a class="guide-link" data-guide="心器之渊" href="javascript:void(0)" title="心器之渊">心器之渊</a>可以点出提升特性值的被动</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="个体与成长率"><span id=".E4.B8.AA.E4.BD.93.E4.B8.8E.E6.88.90.E9.95.BF.E7.8E.87"></span>个体与成长率</h3></div>
+<ul><li>根据官方公布的<a class="external text" href="https://wizardry.info/daphne/gacha_rates/ja/characters.html" rel="noopener noreferrer" target="_blank">抽出概率</a>，角色会有8种类型，分别为7种特性的个体和1种无个体的</li>
+<li>角色在1级时，可能观察到有某个特性比正常计算出来的1级特性值高1点，该角色会被视为该特性的「个体」（例如力量个体）</li>
+<li>该系统官方没有明确说明称呼是什么，是日本玩家依习惯称呼其为「个体」的</li>
+<li>具有某特性个体的角色，会在该特性上获得额外成长级，具体来讲，在1/11/30/40/50/60/70时会分别多获得1级的该特性。例如一个力个体70级角色，他在70级时的力的特性值，相当于同成长率无个体角色76级的数值。</li>
+<li>总的来讲，个体影响不大。对于无氪玩家，传说级角色不用特意挑个体（有的选就选，没的选就不选），一般级角色可以适当挑选</li>
+<li>个体并无负面效果，所以有个体的角色总是好过没有个体的角色</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="个体的识别"><span id=".E4.B8.AA.E4.BD.93.E7.9A.84.E8.AF.86.E5.88.AB"></span>个体的识别</h4></div>
+<ul><li>对比手中角色的1级特性值与<a class="guide-app-link" data-app-nav="wiki:character" href="javascript:void(0)" title="DataSearcherV2">数据搜索器</a>提供的无个体特性值，拥有额外1点的特性就是个体</li>
+<li>每个职业成长率不佳的特性值对应的个体，可能在1级时无法看到额外的1点特性值，这类角色需要其他方法查询所属个体
+<ul><li>可以通过在训练室预览转第二职业，通过工具计算第二职业1级属性，来查看是否个体有误。但有些情况，例如智慧个体，并且职业为骑士+战士的角色，就无法靠1级属性推断个体</li>
+<li>可以通过记录1-20级每级的数值来推算判断角色是否属于某个隐藏个体</li>
+<li>无法通过1级查看到个体的情况中，只有僧侣的敏捷个体有实际意义</li></ul></li>
+<li>大致规则如下：
+<ul><li>战士：无法看到「智慧」和「信仰心」个体</li>
+<li>骑士：无法看到「智慧」和「敏捷」个体</li>
+<li>盗贼：无法看到「智慧」和「信仰心」个体。例外：精灵种族的盗贼可以看到智慧个体，但有几率看不到力个体</li>
+<li>法师：无法看到「力」和「生命力」个体。例外：人类种族的法师可以看到生命力个体，精灵种族的法师可能看不到运个体</li>
+<li>僧侣：无法看到「敏捷」个体</li>
+<li>忍者：无法看到「信仰心」个体</li>
+<li>游侠：无法看到「信仰心」个体</li>
+<li>武士能力比较均衡，是否能看到某个个体与种族有关</li></ul></li>
+<li>可以通过<a class="guide-app-link" data-app-nav="wiki:character" href="javascript:void(0)" title="DataSearcherV2">数据搜索器</a>中的角色卡片判断是否能看到个体
+<ul><li>以<span class="character-inline" data-name="米拉娜"><a class="guide-char-link" data-char-id="102201630000" href="javascript:void(0)" title="米拉娜">米拉娜</a></span>为例，红色的信仰心表示1级时该个体无法被观察到多1属性值，紫色的力量和生命力表示1级时有可能无法观察到（有的可以有的不可以）</li>
+<li>该数据来自官方数据<a class="external text" href="https://wizardry.info/daphne/gacha_rates/zh_cn/characters.html" rel="noopener noreferrer" target="_blank">https://wizardry.info/daphne/gacha_rates/zh_cn/characters.html</a></li>
+<li>社区收集到的情况中，有个别超出官方数据的例子存在（官方标记了无法看到，但实际看到了），所以该数据也仅供参考</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="成长率"><span id=".E6.88.90.E9.95.BF.E7.8E.87"></span>成长率</h3></div>
+<ul><li>根据官方公布的<a class="external text" href="https://wizardry.info/daphne/gacha_rates/ja/characters.html" rel="noopener noreferrer" target="_blank">抽出概率</a>，有部分角色在1级有可能能识别出特定个体，例如<a class="guide-char-link" data-char-id="102101220000" href="javascript:void(0)" title="菲利普">菲利普</a>，有25%几率能识别出力个体</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="推测说明"><span id=".E6.8E.A8.E6.B5.8B.E8.AF.B4.E6.98.8E"></span>推测说明</h4></div>
+<p>通过记录6个无名战士和6个无名法师的成长数据，得出了以下的阶段性结论，不一定正确，仅供参考
+</p>
+<ul><li>角色的特性值，是根据等级线性成长的</li>
+<li>每个角色的每个特性，有4档不同的成长率设定（不太确定，目前小样本测试和官方给的概率是支持这一点的，需要更多测试）</li>
+<li>不考虑装备、缘等情况下，角色的特性值为：<b>0级数值＋成长率×等级＋个体修正＋ＢＰ</b>
+<ul><li>0级数值为角色的无个体1级数值全减1</li>
+<li>以目前的游戏数值来讲，成长率精度到2位小数就足够用了</li>
+<li>个体修正分为两个部分：
+<ul><li>在1/11/30/40/50/60/70时，额外给予个体特性值1级的成长，在70级时总计会给7级，例如成长率为0.6的情况下，这部分就会有0.6*7=4.2的特性值奖励</li>
+<li>对应个体特性值的成长率会比较容易取得高值</li></ul></li>
+<li>最终结果会向上取整</li></ul></li>
+<li>同一个角色两个职业间成长率档次是否一致，这一点不明，较难测试，目前只能推测为是一样的
+<ul><li>估计角色的最终成长率也取决于角色的种族、性别、属性、职业和一部分随机值，同职业下的差异主要取决于随机值的部分，同一个具体角色的两个职业间的成长率只由职业那部分变化，但这一点比较难测试，仅供参考</li></ul></li>
+<li><a class="guide-link" data-guide="意志力" href="javascript:void(0)" title="意志力">意志力</a>最大值越低的角色，其特性值成长率越高。90意志力平均比100意志力的角色的总成长率要高0.05以上，80意志力平均比100意志力的角色要高0.1以上（样本较少，仅供参考）
+<ul><li>由于意志力最大值只能在同化时修正一次，少20意志力上限影响还挺大的，请自行决定是否要使用低意志力角色，具体也请参考<a class="guide-link" data-guide="角色严选指南" href="javascript:void(0)" title="角色严选指南">角色严选指南</a></li></ul></li></ul>
+<div class="mw-heading mw-heading4"><h4 id="一些推论"><span id=".E4.B8.80.E4.BA.9B.E6.8E.A8.E8.AE.BA"></span>一些推论</h4></div>
+<ul><li>1级无法识别个体是因为成长率于0.5，导致<b>0级数值+成长率+成长率</b>（第一个成长率是1级应当加的数值，第二个成长率是1级奖励的个体修正）无法比0级数值高1以上</li>
+<li>同化时，是将两个角色的各个特性的成长率分别取了最高值。个体会导致对应特性成长率较高，因此同化时选择两个不同的个体可以最大化收益</li>
+<li>选择角色和职业比较得意的特性作为个体，可以获得更多点数的收益
+<ul><li>例如红胡子的敏捷成长率只有0.33左右，再多7级成长，70级的敏捷个体比无个体，多0.33*7=2.31点敏捷，而如果换成比较得意的信仰心，基础成长率有0.72左右，70级信仰心个体要比无个体多0.72*7=5.04</li></ul></li></ul>
+<div class="mw-heading mw-heading4"><h4 id="更多说明"><span id=".E6.9B.B4.E5.A4.9A.E8.AF.B4.E6.98.8E"></span>更多说明</h4></div>
+<p>请参考<a class="guide-link" data-guide="角色严选指南" href="javascript:void(0)" title="角色严选指南">角色严选指南</a>条目
+</p>
+<div class="mw-heading mw-heading2"><h2 id="能力值"><span id=".E8.83.BD.E5.8A.9B.E5.80.BC"></span>能力值</h2></div>
+<p>能力值是通过特性值、装备、技能等综合效果计算出的属性值，将用于伤害计算或各种判定。
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>能力</th>
+<th>效果
+</th></tr>
+<tr>
+<td>HP</td>
+<td>生命值，当降至0时，角色会<a class="guide-link" data-guide="角色死亡" href="javascript:void(0)" title="角色死亡">死亡</a>。上限主要由角色的种族、职业和等级决定
+</td></tr>
+<tr>
+<td>MP</td>
+<td>法术值，使用咒文时消耗。上限主要由角色的种族、职业和等级决定
+</td></tr>
+<tr>
+<td>SP</td>
+<td>技能点，使用技能时消耗。上限主要由角色的种族、职业和等级决定
+</td></tr>
+<tr>
+<td>攻击力</td>
+<td>物理攻击力的强度
+</td></tr>
+<tr>
+<td>魔力</td>
+<td>影响法师咒文的效果与成功率
+</td></tr>
+<tr>
+<td>神力</td>
+<td>影响僧侣咒文的效果与成功率
+</td></tr>
+<tr>
+<td>防御力</td>
+<td>物理防御力的强度
+</td></tr>
+<tr>
+<td>法术防御</td>
+<td>咒文等法术攻击所造成伤害的衰减量。中文版因为翻译问题会混合使用法术防御和魔法防御这两个术语，均指该属性
+</td></tr>
+<tr>
+<td>抵抗</td>
+<td>对咒文或异常状态的抵抗
+</td></tr>
+<tr>
+<td>会心</td>
+<td>影响会心一击的发生几率
+</td></tr>
+<tr>
+<td>会心回避</td>
+<td>影响受到会心一击的几率
+</td></tr>
+<tr>
+<td>探知</td>
+<td>影响发现陷阱（包括地图和宝箱）或发现敌人的几率
+</td></tr>
+<tr>
+<td>陷阱解除</td>
+<td>影响解除陷阱时QTE小游戏成功区的宽度，不影响判定条的移动速度
+</td></tr>
+<tr>
+<td>陷阱回避</td>
+<td>影响触发陷阱时，回避陷阱的几率（包括地图和宝箱）
+</td></tr>
+<tr>
+<td>行动速度</td>
+<td>影响战斗中行动值的积累速度（见下说明）
+</td></tr>
+<tr>
+<td>命中</td>
+<td>影响攻击时的命中率
+</td></tr>
+<tr>
+<td>回避</td>
+<td>影响受到攻击时的回避率
+</td></tr>
+<tr>
+<td>状态耐性</td>
+<td>异常状态的免疫概率（见下说明）
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="HP/MP/SP"><span id="HP.2FMP.2FSP"></span>HP/MP/SP</h3></div>
+<p>HP/MP/SP受到特性值影响较少，主要取决于职业和种族
+</p>
+<div class="mw-heading mw-heading4"><h4 id="HP">HP</h4></div>
+<ul><li>种族：矮人 &gt; 兽人 &gt;= 人类 &gt; 精灵</li>
+<li>职业：骑士 &gt; 战士 &gt; 僧侣 &gt; 盗贼 &gt; 法师</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="MP">MP</h4></div>
+<ul><li>种族：精灵 &gt; 矮人 &gt;= 人类 &gt; 兽人</li>
+<li>职业：法师 &gt; 僧侣 &gt; 骑士 &gt; 战士 = 盗贼</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="SP">SP</h4></div>
+<ul><li>种族：兽人 &gt; 人类 &gt;= 矮人 &gt; 精灵</li>
+<li>职业：盗贼 &gt; 战士 &gt; 骑士 &gt; 僧侣 &gt; 法师</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="攻击力"><span id=".E6.94.BB.E5.87.BB.E5.8A.9B"></span>攻击力</h3></div>
+<ul><li>基础攻击力 = 力量 × 职业系数 <span class="text-gray-500 text-sm">※ 向上取整</span></li>
+<li>装备加护攻击力 = 基础攻击力 × %加护 ＋ 固定值加护 <span class="text-gray-500 text-sm">※ 向上取整</span></li>
+<li>攻击力 = 装备加护攻击力 × 武器技能系数（如力量适应等） ＋ 装备基础攻击力 ＋ 被动技能
+<ul><li>装备基础攻击力包含武器基础攻击力和其他装备（如巨人腰带、大师戒指等）的基础攻击力</li>
+<li>被动技能包含克己、同化、僧侣武器专精、能力值被动、心器技能、结缘、遗物酒等效果 <span class="text-gray-500 text-sm">※ 力量缘受「力量适应+」影响</span></li></ul></li></ul>
+<ul><li>双手武器具有的「力量适应+」特性可以按系数给予额外的攻击力，作用于装备加护攻击力
+<ul><li>资料来源：<a class="external text" href="https://wizardry.fasterthoughts.io/mechanics/traits-and-stats/#strength" rel="noopener noreferrer" target="_blank">Character Traits and Stats</a></li></ul></li></ul>
+<table class="wikitable"><tbody><tr><th>武器品阶</th><th>系数</th></tr><tr><td>银级（R6）</td><td>2.1</td></tr><tr><td>冥钢级（R5）</td><td>2</td></tr><tr><td>钢级（R4）及以下</td><td>1.75</td></tr></tbody></table>
+<ul><li>法师匕首具有的「智慧变换」特性可将20%的智慧转为攻击力
+<ul><li>法师匕首的「智慧变换」特性提供的攻击力只作用于该武器，忍者携带于副手时无法加成到主手武器</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="命中和回避"><span id=".E5.91.BD.E4.B8.AD.E5.92.8C.E5.9B.9E.E9.81.BF"></span>命中和回避</h3></div>
+<ul><li>根据大佬的测试，命中和回避应为加减法计算的
+<ul><li>每1点对应1%几率，攻击方的命中减去防御方的回避，就是最终命中率</li>
+<li>命中率最小为5%，最大为95%</li></ul></li>
+<li>写为公式的话就是
+<ul><li>命中率 = MIN(MAX(命中 − 回避, 5%), 95%)</li></ul></li>
+<li>来源：<a class="external text" href="https://forum.gamer.com.tw/C.php?bsn=70180&amp;snA=2677&amp;tnum=1" rel="noopener noreferrer" target="_blank">【心得】你到底迴避了什麼？迴避率測試與公式推測</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="会心和会心回避"><span id=".E4.BC.9A.E5.BF.83.E5.92.8C.E4.BC.9A.E5.BF.83.E5.9B.9E.E9.81.BF"></span>会心和会心回避</h3></div>
+<ul><li>参考“命中和回避”，会心和会心回避应该也是类似的算法（加减法计算，每1点对应1%几率）</li>
+<li>攻击触发会心时，会造成175%的伤害</li>
+<li>短剑的「灵巧会心」特性可给予额外的会心
+<ul><li>会心数值相当于：灵巧×阶级系数</li>
+<li>目前冥钢级的阶级系数为0.15，钢和钢以下级别的阶级系数为0.10</li></ul></li>
+<li><a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">盗贼</a>的技能与会心关联较多
+<ul><li>「精密攻击」会额外提供30会心，「偷袭」会额外提供20会心</li>
+<li>「<a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">盗贼心得</a>」会提升会心伤害</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="行动速度"><span id=".E8.A1.8C.E5.8A.A8.E9.80.9F.E5.BA.A6"></span>行动速度</h3></div>
+<ul><li>盗贼、法师和忍者的基础行动速度较高，战士中等，骑士和僧侣较低</li>
+<li>游戏中的出手顺序，是行动值累积的模式，行动速度为每单位时间累积的行动值，行动值累积到一定程度角色就可以行动一次。</li>
+<li>因此当角色行动速度高到一定程度时，就可以比其他角色行动更多次</li>
+<li>先制攻击时，我方角色的行动值应该都是达到可以行动的程度，此时出手顺序由角色初始敏捷高低决定，冒险者缘对此没有影响</li>
+<li>参考：<a class="external text" href="https://x.com/tfykdayon/status/1912817197061382401" rel="noopener noreferrer" target="_blank">推特上验证的推文</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="陷阱发现与陷阱解除"><span id=".E9.99.B7.E9.98.B1.E5.8F.91.E7.8E.B0.E4.B8.8E.E9.99.B7.E9.98.B1.E8.A7.A3.E9.99.A4"></span>陷阱发现与陷阱解除</h3></div>
+<ul><li>陷阱发现的公式为：
+<ul><li>陷阱发现 = 探知 × 发现倍率 + 固定值 + <span class="text-light">「帕鲁萨默的观察眼」</span> <span class="text-gray-500 text-sm">※ 详见<a class="guide-link" data-guide="有缘人/油嘴滑舌的帕鲁萨默" href="javascript:void(0)" title="有缘人/油嘴滑舌的帕鲁萨默">[缘] 油嘴滑舌的帕鲁萨默</a></span></li>
+<li>探知 = （智慧 × 0.7 + 幸运 × 0.3）× 职业系数 + 装备 + 结缘 + 技能
+<ul><li>发现倍率和固定值可参考<a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">宝箱陷阱发现术</a></li></ul></li></ul></li></ul>
+<p><br/>
+</p>
+<ul><li>陷阱解除的公式为：
+<ul><li>陷阱解除 = 解除值 × 解除倍率 + 固定值</li>
+<li>解除值 = （灵巧 × 0.7 + 幸运 × 0.3）× 职业系数 + 装备 + 结缘 + 技能
+<ul><li>解除倍率和固定值可参考<a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">宝箱陷阱解除术</a></li></ul></li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="状态耐性"><span id=".E7.8A.B6.E6.80.81.E8.80.90.E6.80.A7"></span>状态耐性</h3></div>
+<ul><li>耐性堆叠到100%可以对对应的异常状态完全免疫（不会出现miss判定，直接判定为该异常无效）
+<ul><li>示例：主角心器点出混乱耐性lv1（26%+1（等级）*4%）+紫褐色盾（30%）+任意两件其他耐性装（和为40%） 即可完全免疫混乱</li></ul></li>
+<li>这边都是默认意志高于60的情况，关于意志的影响可以参照下面的视频</li>
+<li>参考：<a class="external text" href="https://youtu.be/WesI4VxUQZo?si=X68bYaDgLYXS0xWF" rel="noopener noreferrer" target="_blank">油管上的视频</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="能力从特性来源对照表"><span id=".E8.83.BD.E5.8A.9B.E4.BB.8E.E7.89.B9.E6.80.A7.E6.9D.A5.E6.BA.90.E5.AF.B9.E7.85.A7.E8.A1.A8"></span>能力从特性来源对照表</h3></div>
+<p>特性值转换的能力值还需要再乘以职业系数才是实际加值，下表为未计算职业系数的关系表
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>能力</th>
+<th>组成特性
+</th></tr>
+<tr>
+<td>攻击力</td>
+<td>力量×1
+</td></tr>
+<tr>
+<td>魔力</td>
+<td>智慧×1
+</td></tr>
+<tr>
+<td>神力</td>
+<td>信仰心×1
+</td></tr>
+<tr>
+<td>命中</td>
+<td>灵巧×0.7+幸运×0.3
+</td></tr>
+<tr>
+<td>会心</td>
+<td>灵巧×0.2
+</td></tr>
+<tr>
+<td>防御力</td>
+<td>生命力×1
+</td></tr>
+<tr>
+<td>法术防御力</td>
+<td>信仰心×1
+</td></tr>
+<tr>
+<td>回避</td>
+<td>敏捷×0.7+幸运×0.3
+</td></tr>
+<tr>
+<td>抵抗</td>
+<td>信仰心×0.65+生命力×0.35
+</td></tr>
+<tr>
+<td>探知</td>
+<td>智慧×0.7+幸运×0.3
+</td></tr>
+<tr>
+<td>陷阱解除</td>
+<td>灵巧×0.7+幸运×0.3
+</td></tr>
+<tr>
+<td>陷阱回避</td>
+<td>敏捷×0.7+幸运×0.3
+</td></tr>
+<tr>
+<td>行动速度</td>
+<td>敏捷×1
+</td></tr></tbody></table>
+<ul><li><a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">盗贼</a>的「宝箱陷阱发现术」会以百分比加成探知（1级时10%），可能会导致转换计算时，产生些许误差（例如四舍五入的规则）</li>
+<li>由灵巧转化的会心加成会写在括号内，其他由特性值转化的能力值不会写在括号内</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="职业系数"><span id=".E8.81.8C.E4.B8.9A.E7.B3.BB.E6.95.B0"></span>职业系数</h3></div>
+<p>该系数只影响特性值转化成能力值的比例
+</p>
+<div class="mw-heading mw-heading4"><h4 id="攻击"><span id=".E6.94.BB.E5.87.BB"></span>攻击</h4></div>
+<table class="wikitable text-center">
+<tbody><tr>
+<th>职业
+</th>
+<th class="md:min-w-[6em]">攻击力
+</th>
+<th class="md:min-w-[6em]">魔力
+</th>
+<th class="md:min-w-[6em]">神力
+</th>
+<th class="md:min-w-[6em]">命中
+</th></tr>
+<tr>
+<th>流浪者
+</th>
+<td>1.1
+</td>
+<td>0.7
+</td>
+<td>0.7
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>骑士
+</th>
+<td>1.1
+</td>
+<td>0.5
+</td>
+<td>1
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>战士
+</th>
+<td>1.2
+</td>
+<td>0.5
+</td>
+<td>0.6
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>盗贼
+</th>
+<td>1
+</td>
+<td>0.6
+</td>
+<td>0.5
+</td>
+<td>1.1
+</td></tr>
+<tr>
+<th>僧侣
+</th>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>1.2
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>法师
+</th>
+<td>0.5
+</td>
+<td>1.2
+</td>
+<td>1
+</td>
+<td>0.7
+</td></tr>
+<tr>
+<th>忍者
+</th>
+<td>1
+</td>
+<td>0.75
+</td>
+<td>0.3
+</td>
+<td>1.15
+</td></tr>
+<tr>
+<th>武士
+</th>
+<td>1
+</td>
+<td>1
+</td>
+<td>0.6
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>游侠
+</th>
+<td>1
+</td>
+<td>0.75
+</td>
+<td>0.3
+</td>
+<td>1.3
+</td></tr>
+<tr>
+<th>治愈师
+</th>
+<td>0.4
+</td>
+<td>1.1
+</td>
+<td>1.1
+</td>
+<td>0.6
+</td></tr>
+<tr>
+<th>黑杖的法师
+</th>
+<td>1.05
+</td>
+<td>1
+</td>
+<td>0.6
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>高大的法师
+</th>
+<td>1
+</td>
+<td>1
+</td>
+<td>0.8
+</td>
+<td>1.1
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading4"><h4 id="防御"><span id=".E9.98.B2.E5.BE.A1"></span>防御</h4></div>
+<table class="wikitable text-center">
+<tbody><tr>
+<th>职业
+</th>
+<th class="md:min-w-[6em]">防御力
+</th>
+<th class="md:min-w-[6em]">法术防御力
+</th>
+<th class="md:min-w-[6em]">回避
+</th>
+<th class="md:min-w-[6em]">抵抗
+</th></tr>
+<tr>
+<th>流浪者
+</th>
+<td>1.05
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>骑士
+</th>
+<td>1.15
+</td>
+<td>1.15
+</td>
+<td>0.7
+</td>
+<td>1.05
+</td></tr>
+<tr>
+<th>战士
+</th>
+<td>1.05
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>盗贼
+</th>
+<td>0.95
+</td>
+<td>0.95
+</td>
+<td>1.1
+</td>
+<td>0.89
+</td></tr>
+<tr>
+<th>僧侣
+</th>
+<td>1
+</td>
+<td>1.1
+</td>
+<td>0.8
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>法师
+</th>
+<td>0.9
+</td>
+<td>1.1
+</td>
+<td>0.7
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>忍者
+</th>
+<td>0.95
+</td>
+<td>1
+</td>
+<td>1.15
+</td>
+<td>0.89
+</td></tr>
+<tr>
+<th>武士
+</th>
+<td>0.95
+</td>
+<td>0.95
+</td>
+<td>0.9
+</td>
+<td>0.89
+</td></tr>
+<tr>
+<th>游侠
+</th>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.85
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>治愈师
+</th>
+<td>0.95
+</td>
+<td>1.1
+</td>
+<td>1.0
+</td>
+<td>1.35
+</td></tr>
+<tr>
+<th>黑杖的法师
+</th>
+<td>1
+</td>
+<td>0.9
+</td>
+<td>0.85
+</td>
+<td>0.89
+</td></tr>
+<tr>
+<th>高大的法师
+</th>
+<td>1
+</td>
+<td>0.95
+</td>
+<td>0.7
+</td>
+<td>0.85
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading4"><h4 id="其他"><span id=".E5.85.B6.E4.BB.96"></span>其他</h4></div>
+<table class="wikitable text-center">
+<tbody><tr>
+<th>职业
+</th>
+<th class="md:min-w-[6em]">探知
+</th>
+<th class="md:min-w-[6em]">陷阱解除
+</th>
+<th class="md:min-w-[6em]">陷阱回避
+</th>
+<th class="md:min-w-[6em]">行动速度
+</th></tr>
+<tr>
+<th>流浪者
+</th>
+<td>1
+</td>
+<td>1
+</td>
+<td>1
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>骑士
+</th>
+<td>0.8
+</td>
+<td>0.8
+</td>
+<td>0.8
+</td>
+<td>0.75
+</td></tr>
+<tr>
+<th>战士
+</th>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>盗贼
+</th>
+<td>0.95
+</td>
+<td>1.1
+</td>
+<td>1.15
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>僧侣
+</th>
+<td>1
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>法师
+</th>
+<td>1.15
+</td>
+<td>0.85
+</td>
+<td>0.85
+</td>
+<td>0.85
+</td></tr>
+<tr>
+<th>忍者
+</th>
+<td>0.95
+</td>
+<td>1
+</td>
+<td>1
+</td>
+<td>1
+</td></tr>
+<tr>
+<th>武士
+</th>
+<td>0.6
+</td>
+<td>0.6
+</td>
+<td>0.6
+</td>
+<td>0.85
+</td></tr>
+<tr>
+<th>游侠
+</th>
+<td>1.25
+</td>
+<td>0.8
+</td>
+<td>1.2
+</td>
+<td>0.9
+</td></tr>
+<tr>
+<th>治愈师
+</th>
+<td>0.5
+</td>
+<td>0.5
+</td>
+<td>0.5
+</td>
+<td>0.95
+</td></tr>
+<tr>
+<th>黑杖的法师
+</th>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.9
+</td>
+<td>0.85
+</td></tr>
+<tr>
+<th>高大的法师
+</th>
+<td>0.8
+</td>
+<td>0.85
+</td>
+<td>0.8
+</td>
+<td>0.85
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="装备的加护"><span id=".E8.A3.85.E5.A4.87.E7.9A.84.E5.8A.A0.E6.8A.A4"></span>装备的加护</h3></div>
+<ul><li>加护中的百分比数值，只能加成由「由能力值×职业系数」后获得的基础数值，无法加成固定数值的加护、各类被动获得的加成</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="资料"><span id=".E8.B5.84.E6.96.99"></span>资料</h2></div>
+<ul><li><a class="external text" href="https://wizardry.fasterthoughts.io/mechanics/traits-and-stats/" rel="noopener noreferrer" target="_blank">Character Traits and Stats - Wizardry Variants Daphne - Community Guide</a></li></ul>
+
+
+
+
+</div></div>

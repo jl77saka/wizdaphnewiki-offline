@@ -1,0 +1,18 @@
+/* 商店 / 其他新页面补充样式 */
+.tm-shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 12px; align-items: start; }
+.tm-shop-list { display: flex; flex-direction: column; gap: 10px; max-height: 72vh; overflow-y: auto; padding-right: 4px; }
+.tm-shop-kind { display: flex; flex-direction: column; gap: 2px; }
+.tm-shop-kind-title { font-size: 12px; color: var(--text-muted); margin: 4px 0 2px; padding-left: 4px; }
+.tm-shop-item { display: flex; justify-content: space-between; gap: 8px; align-items: center; text-align: left; background: transparent; border: 1px solid transparent; color: var(--text); border-radius: 5px; padding: 4px 8px; cursor: pointer; font-size: 13px; }
+.tm-shop-item:hover { background: var(--hover); }
+.tm-shop-item.active { background: #5d0ec0; border-color: #7a3dd6; color: #fff; }
+.tm-shop-item-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-shop-count { color: var(--text-muted); font-size: 11px; flex: 0 0 auto; }
+.tm-shop-item.active .tm-shop-count { color: #d8d0ff; }
+.tm-shop-right { min-width: 0; }
+.tm-shop-goods-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 8px; }
+.tm-shop-name { font-size: 15px; color: var(--text-light); font-weight: 600; }
+.tm-shop-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.tm-shop-range { margin-top: 2px; }
+.v2-table tr.linked { cursor: pointer; }
+@media (max-width: 800px) { .tm-shop-layout { grid-template-columns: 1fr; } }

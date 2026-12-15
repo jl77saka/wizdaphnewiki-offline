@@ -1,0 +1,378 @@
+<div id="__guide_root"><div class="mw-content-ltr mw-parser-output" dir="ltr" lang="zh-Hans"><p>达芙妮的战斗系统实际为一种“行动条回合制”。场上所有单位各有一条属于自己的不同长度的行动条，且总是以相同速度在行动条上前进，最终以行动条长短决定单位们的行动顺序。行动条触底的单位将重新结算新的行动条。
+</p><p><br/>
+游戏中改变行动条的技能可分为以下三种：
+</p>
+<ul><li>行动速度/敏捷提升：提升单位的能力值“行动速度”</li>
+<li>加速/减速：按倍率缩短或延长单位<b>下回合</b>的行动时间</li>
+<li>推条：按固定值延长单位<b>当前</b>的行动时间</li></ul>
+<div aria-labelledby="mw-toc-heading" class="toc" id="toc" role="navigation"><input class="toctogglecheckbox" id="toctogglecheckbox" role="button" style="display:none" type="checkbox"/><div class="toctitle" dir="ltr" lang="zh-Hans"><h2 id="mw-toc-heading">目录</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#行动时间"><span class="tocnumber">1</span> <span class="toctext">行动时间</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#加速与减速"><span class="tocnumber">2</span> <span class="toctext">加速与减速</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#推条"><span class="tocnumber">3</span> <span class="toctext">推条</span></a>
+<ul>
+<li class="toclevel-2 tocsection-4"><a href="#推条衰减"><span class="tocnumber">3.1</span> <span class="toctext">推条衰减</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-5"><a href="#其他参考"><span class="tocnumber">4</span> <span class="toctext">其他参考</span></a></li>
+</ul>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="行动时间"><span id=".E8.A1.8C.E5.8A.A8.E6.97.B6.E9.97.B4"></span>行动时间</h2></div>
+<figure class="mw-default-size mw-halign-right" typeof="mw:File/Thumb"><a class="mw-file-description" href="guide_img/77787fd341f57d58c9ee23e197b27ed1.webp" rel="noopener" target="_blank"><img class="mw-file-element" data-file-height="323" data-file-width="379" decoding="async" height="213" loading="lazy" src="guide_img/77787fd341f57d58c9ee23e197b27ed1.webp" width="250"/></a><figcaption>行动时间</figcaption></figure>
+<p>“行动时间”即单位的“行动条长度”，下称WT（Wait Time）。
+</p>
+<ul><li>单位的WT与<a class="guide-link" data-guide="能力值" href="javascript:void(0)" title="能力值">能力值</a>中的行动速度成反相关，同时分为多段计算： <span class="text-gray-500 text-sm">※ 以下公式均向下取整</span>
+<ul><li>行动速度0~250：WT = 500 - 行动速度</li>
+<li>行动速度250~300：WT = 250 -（行动速度 - 250）/ 2</li>
+<li>行动速度300~360：WT = 225 -（行动速度 - 300）/ 4</li>
+<li>行动速度300~400：WT = 225 -（行动速度 - 300）/ 4 <span class="text-gray-500 text-sm">（推测）</span></li>
+<li>行动速度400~：WT = 200 -（行动速度 - 400）/ 8 <span class="text-gray-500 text-sm">（推测）</span></li></ul></li>
+<li>分段意味着超过阈值的行动速度，其收益将会减半</li>
+<li>0速的单位A，其WT为500；250速的单位B，其WT为250。即是说，单位A每行动1次的同时单位B足以行动2次</li></ul>
+<p><br/>
+</p>
+<ul><li>单位在回合开始时便结算下一轮的WT
+<ul><li>单位在回合中途可以通过更改装备等方式改变速度，但总是只能影响下下轮的WT</li>
+<li>同理，给自己释放加速技能，也得到下回合才能生效</li>
+<li>「狂乱一击」是一个可以直接影响下轮WT的例外 <span class="text-gray-500 text-sm">※ 详见<a href="#加速与减速">加速与减速</a></span></li>
+<li>在「续命之药」的状态下死亡且复活成功，则在此回合（非自身回合）重新结算该单位的WT，且此次结算不受加减速技能影响</li>
+<li>「统治者的先见」给予的额外回合不影响WT</li>
+<li><a href="#推条">推条</a>是常见的直接影响下轮WT的方法</li></ul></li>
+<li>当两个单位的WT相同，则根据“行动速度”的高低决定先后顺序；若“行动速度”也相同，则根据“敏捷”的高低决定先后顺序
+<ul><li>先制也属于上述的“WT相同”的情况</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="加速与减速"><span id=".E5.8A.A0.E9.80.9F.E4.B8.8E.E5.87.8F.E9.80.9F"></span>加速与减速</h2></div>
+<p>经典的加减速技能如「破若透」「巴缇路伽莱夫」，虽然其描述上写“提升/降低行动速度”，但其效果实际上是作用于行动时间的。
+</p>
+<ul><li>如1级「巴缇路伽莱夫」的效果实际为，在计算WT时，延长25%的WT。即每过4回合便减少1回合的行动</li>
+<li>如40%的延长效果搭配30%的缩减效果，面对同速的单位可以达成2倍的回合数，即（1 + 0.4）/（1 - 0.3）= 2</li></ul>
+<p><br/>
+</p>
+<ul><li>不同技能的缩减和延长效果呈加法叠加</li>
+<li>面对加减速技能，行动时间的缩减和延长都有60%的上限，上限的结算晚于加算
+<ul><li>当前版本，面对不同的敌人时，加减速的上下限都会有所不同 <span class="text-gray-500 text-sm">※ 具体机制不明</span></li>
+<li>当携带1级「破若透」的单位使用「狂乱一击」，其WT倍率加算为 100% - 32% = 68% ，最后结算为60%</li></ul></li>
+<li>使用「狂乱一击」将重新结算下轮WT，所以其效果持续时间实际为2回合</li>
+<li>对于多动的敌人，加减速技能的效果只有最后一动有效，即技能的持续时间不小于连动次数即可生效
+<ul><li>如面对3动的<a class="guide-link" data-guide="强敌/亡念剑鬼" href="javascript:void(0)" title="强敌/亡念剑鬼">亡念剑鬼</a>时，对其使用持续3回合的「巴缇路伽莱夫」，则正好能生效1次</li></ul></li></ul>
+<div class="md:flex flex-wrap gap-8"><div>
+<table class="wikitable center">
+<tbody><tr>
+<th>行动时间缩减（加速）</th>
+<th>技能等级</th>
+<th>缩减效果</th>
+<th>持续时间
+</th></tr>
+<tr>
+<td rowspan="7">破若透
+</td>
+<td>Lv1</td>
+<td>32%
+</td>
+<td rowspan="4">3回合
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>37%
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>44%
+</td></tr>
+<tr>
+<td>Lv4</td>
+<td>49%
+</td></tr>
+<tr>
+<td>Lv5</td>
+<td>52%
+</td>
+<td rowspan="2">4回合
+</td></tr>
+<tr>
+<td>Lv6</td>
+<td>55%
+</td></tr>
+<tr>
+<td>Lv7</td>
+<td>58%</td>
+<td>5回合
+</td></tr>
+<tr>
+<th>行动时间缩减（加速）</th>
+<th>技能等级</th>
+<th>缩减效果</th>
+<th>持续时间
+</th></tr>
+<tr>
+<td rowspan="5">脱衣闪迅
+</td>
+<td>Lv1</td>
+<td>20%
+</td>
+<td rowspan="5">5回合
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>22%
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>25%
+</td></tr>
+<tr>
+<td>Lv4</td>
+<td>28%
+</td></tr>
+<tr>
+<td>Lv5</td>
+<td>33%
+</td></tr>
+<tr>
+<td rowspan="3">星光裂
+</td>
+<td>Lv1</td>
+<td>30%
+</td>
+<td rowspan="3">3回合
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>35%
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>42%
+</td></tr>
+<tr>
+<td rowspan="3">星光裂（继承）
+</td>
+<td>Lv1</td>
+<td>15%
+</td>
+<td rowspan="3">3回合
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>20%
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>25%
+</td></tr>
+<tr>
+<td>瞬足卷轴</td>
+<td>-</td>
+<td>30%</td>
+<td>3回合
+</td></tr>
+<tr>
+<td>华蜜</td>
+<td>-</td>
+<td>40%</td>
+<td>3回合
+</td></tr>
+<tr>
+<td colspan="4">※ 缩短效果上限为 60%
+</td></tr>
+</tbody></table>
+</div><div>
+<table class="wikitable center">
+<tbody><tr>
+<th>行动时间延长（减速）</th>
+<th>技能等级</th>
+<th>延长效果</th>
+<th>持续时间
+</th></tr>
+<tr>
+<td rowspan="7">巴缇路伽莱夫
+</td>
+<td>Lv1</td>
+<td>25%
+</td>
+<td rowspan="4">3回合
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>29%
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>34%
+</td></tr>
+<tr>
+<td>Lv4</td>
+<td>38%
+</td></tr>
+<tr>
+<td>Lv5</td>
+<td>43%
+</td>
+<td rowspan="2">4回合
+</td></tr>
+<tr>
+<td>Lv6</td>
+<td>47%
+</td></tr>
+<tr>
+<td>Lv7</td>
+<td>52%</td>
+<td>5回合
+</td></tr>
+<tr>
+<th>行动时间延长（减速）</th>
+<th>技能等级</th>
+<th>延长效果</th>
+<th>持续时间
+</th></tr>
+<tr>
+<td>血迹之一箭</td>
+<td>Lv1</td>
+<td>15%</td>
+<td>2回合
+</td></tr>
+<tr>
+<td>狂乱一击</td>
+<td>Lv1</td>
+<td>100%<br/>（对自身）</td>
+<td>1回合<br/>（实际为2）
+</td></tr>
+<tr>
+<td>共享钝化卷轴</td>
+<td>-</td>
+<td>20%</td>
+<td>3回合
+</td></tr>
+<tr>
+<td colspan="4">※ 延长效果上限为 60%
+</td></tr>
+</tbody></table>
+</div></div>
+<div class="mw-heading mw-heading2"><h2 id="推条"><span id=".E6.8E.A8.E6.9D.A1"></span>推条</h2></div>
+<p>“推条”指的是推迟敌人的下个回合，也即是延长其当前行动时间的技能。游戏内现在基本只有<a class="guide-link" data-guide="盗贼" href="javascript:void(0)" title="盗贼">盗贼</a>的「迟缓攻击」、<a class="guide-link" data-guide="心器之渊" href="javascript:void(0)" title="心器之渊">心器之渊</a>中的「时滞错觉」，以及<a href="#状态">冻结</a>状态拥有此效果。 <span class="text-gray-500 text-sm">※ 值得一提的是，游戏内尚未有任何“拉条”技能，但存在<a class="guide-char-link" data-char-id="201201630000" href="javascript:void(0)" title="莉娜莉亚">「安可」</a>和<a class="guide-char-link" data-char-id="202101420001" href="javascript:void(0)" title="坠星的建国者阿尔博里斯">「统治者的先见」</a>这种“额外回合”技能</span>
+</p>
+<ul><li>推条技能不仅有基础的成功率，面对不同敌人时的成功率也会受抵抗或耐性影响而完全不同 <span class="text-gray-500 text-sm">※ 具体机制尚未确认</span></li>
+<li>推条效果与加减速效果呈加法叠加</li>
+<li>面对推条，行动时间的延长有50%的上限</li></ul>
+<p><span class="text-gray-500 text-sm">※ 当敌人受高于50%的减速技能影响，且刚结束上一个回合时，此时对其使用推条反而会将其WT缩减至50%</span>
+</p>
+<table class="wikitable center">
+<tbody><tr>
+<th>行动时间延长</th>
+<th>技能等级</th>
+<th>延长效果
+</th></tr>
+<tr>
+<td rowspan="3">迟缓攻击
+</td>
+<td>Lv1</td>
+<td>150 -（敌方行动速度 / 10）
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>160 -（敌方行动速度 / 10）
+</td></tr>
+<tr>
+<td>Lv3</td>
+<td>170 -（敌方行动速度 / 10）
+</td></tr>
+<tr>
+<td rowspan="2">时滞错觉
+</td>
+<td>Lv1</td>
+<td>250 -（敌方行动速度 / 10）
+</td></tr>
+<tr>
+<td>Lv2</td>
+<td>350 -（敌方行动速度 / 10）
+</td></tr>
+<tr>
+<td>冻结</td>
+<td>-</td>
+<td>400 -（敌方冻结后的行动速度 / 5）
+</td></tr>
+<tr>
+<td colspan="3">※ 延长效果上限为 50%
+</td></tr>
+</tbody></table>
+<ul><li><span class="text-gray-500 text-sm">实际上游戏内有种隐藏的推条效果，即是对对象的弱点进行属性攻击</span>
+<ul><li><span class="text-gray-500 text-sm">其行动时间延长效果为1</span></li>
+<li><span class="text-gray-500 text-sm">此效果不参与推条衰减的计算</span></li>
+<li><span class="text-gray-500 text-sm">种族特攻无法触发此效果</span></li></ul></li></ul>
+<p><br/>
+3种推条效果各有不同：
+</p>
+<ul><li>「迟缓攻击」非必中且有概率成功，但可根据命中的攻击次数一次性造成多次推条效果 <span class="text-gray-500 text-sm">※ 此效果也同样受到推条上限和下文的<a href="#推条衰减">推条衰减</a>的限制</span></li>
+<li>「时滞错觉」必中且基础为必定成功，但其推条效果不因攻击次数而改变</li>
+<li>冻结的推条效果必定生效，但许多敌人有冻结耐性</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="推条衰减"><span id=".E6.8E.A8.E6.9D.A1.E8.A1.B0.E5.87.8F"></span>推条衰减</h3></div>
+<ul><li>对同一单位的同一回合的推条，其效果将随推条次数的上升而衰减 <span class="text-gray-500 text-sm">※ 因此，几乎无法永远延迟一个单位的行动</span>
+<ul><li>衰减效果于该单位的下回合到来时重置</li>
+<li>衰减效果不因推条来源的不同而变化</li></ul></li></ul>
+<table class="wikitable center">
+<tbody><tr>
+<th>推条次数</th>
+<th>1次</th>
+<th>2次</th>
+<th>3次</th>
+<th>4次</th>
+<th>5次及以上
+</th></tr>
+<tr>
+<th>衰减倍率
+</th>
+<td>1</td>
+<td>1/2</td>
+<td>1/4</td>
+<td>1/8</td>
+<td>1/10
+</td></tr></tbody></table>
+<table class="wiztable w-full"><tbody><tr>
+<th class="mw-customtoggle-{{{id}}} mw-customtoggle bg-[rgba(0,0,0,0.5)]" style="padding:12px" tabindex="0">攻击段数与推条倍率</th>
+</tr><tr>
+<td class="darken mw-collapsible mw-collapsed mw-made-collapsible" id="mw-customcollapsible-{{{id}}}" style="padding:1em 2em">
+<p>假设敌人为100速：
+</p>
+<table class="wikitable center">
+<tbody><tr>
+<th>攻击段数（倍率）</th>
+<th>×1（1.0）</th>
+<th>×2（1.5）</th>
+<th>×3（1.75）</th>
+<th>×5（1.975）
+</th></tr>
+<tr>
+<th>迟缓攻击Lv1
+</th>
+<td>140</td>
+<td>210</td>
+<td>245</td>
+<td>276
+</td></tr>
+<tr>
+<th>迟缓攻击Lv2
+</th>
+<td>150</td>
+<td>225</td>
+<td>262</td>
+<td>296
+</td></tr>
+<tr>
+<th>迟缓攻击Lv3
+</th>
+<td>160</td>
+<td>240</td>
+<td>280</td>
+<td>316
+</td></tr>
+</tbody></table>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="其他参考"><span id=".E5.85.B6.E4.BB.96.E5.8F.82.E8.80.83"></span>其他参考</h2></div>
+<ul><li><a class="external text" href="https://www.youtube.com/watch?v=j5oxfqM8ORQ" rel="noopener noreferrer" target="_blank">【Wizardry Variants Daphne】行動速度について</a></li>
+<li><a class="external text" href="https://www.youtube.com/watch?v=0jWh0TMBlfM&amp;t=2s" rel="noopener noreferrer" target="_blank">最新！行動速度について【Wizardry Variants Daphne】</a></li>
+<li><a class="external text" href="https://x.com/NOBU1358943/status/2096361129488630217" rel="noopener noreferrer" target="_blank">X用户@NOBU1358943</a></li>
+<li><a class="external text" href="https://www.youtube.com/watch?v=R3WVuCL2NDA" rel="noopener noreferrer" target="_blank">【Wizardry Variants Daphne】脱装閃迅調査！LV5まで</a></li></ul>
+
+
+
+
+</div></div>

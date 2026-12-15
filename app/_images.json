@@ -1,0 +1,608 @@
+[
+ {
+  "id": 802207430000,
+  "name": "无名精灵游侠",
+  "avatar": "Tmb_chara_01012_10_724_s.png",
+  "portrait": "Tmb_chara_01012_10_724.png"
+ },
+ {
+  "id": 203207210001,
+  "name": "尤尔萨",
+  "avatar": "Tmb_chara_01122_01_902_s.png",
+  "portrait": "Tmb_chara_01122_01_902.png"
+ },
+ {
+  "id": 201100620001,
+  "name": "基利昂",
+  "avatar": "Tmb_chara_01101_07_913_s.png",
+  "portrait": "Tmb_chara_01101_07_913.png"
+ },
+ {
+  "id": 201204210002,
+  "name": "拉纳维尔",
+  "avatar": "Tmb_chara_01102_02_901_s.png",
+  "portrait": "Tmb_chara_01102_02_901.png"
+ },
+ {
+  "id": 101102410001,
+  "name": "丹尼尔",
+  "avatar": "Tmb_chara_01001_04_904_s.png",
+  "portrait": "Tmb_chara_01001_04_904.png"
+ },
+ {
+  "id": 102107420001,
+  "name": "海因里科",
+  "avatar": "Tmb_chara_01011_06_914_s.png",
+  "portrait": "Tmb_chara_01011_06_914.png"
+ },
+ {
+  "id": 202203630001,
+  "name": "夏莉莉妮雅",
+  "avatar": "Tmb_chara_01112_03_926_s.png",
+  "portrait": "Tmb_chara_01112_03_926.png"
+ },
+ {
+  "id": 201204510000,
+  "name": "爱莉安诺特",
+  "avatar": "Tmb_chara_01102_11_405_s.png",
+  "portrait": "Tmb_chara_01102_11_405.png"
+ },
+ {
+  "id": 202208630000,
+  "name": "菲利希娅",
+  "avatar": "Tmb_chara_01112_08_826_s.png",
+  "portrait": "Tmb_chara_01112_08_826.png"
+ },
+ {
+  "id": 202101420001,
+  "name": "阿尔博里斯",
+  "avatar": "Tmb_chara_01111_03_914_s.png",
+  "portrait": "Tmb_chara_01111_03_914.png"
+ },
+ {
+  "id": 102200520001,
+  "name": "艾莉赛",
+  "avatar": "Tmb_chara_01012_01_914_s.png",
+  "portrait": "Tmb_chara_01012_01_914.png"
+ },
+ {
+  "id": 252202520000,
+  "name": "普利修",
+  "avatar": "Tmb_chara_01212_02_01015_s.png",
+  "portrait": "Tmb_chara_01212_02_01015.png"
+ },
+ {
+  "id": 251201110000,
+  "name": "五郎八",
+  "avatar": "Tmb_chara_01202_02_601_s.png",
+  "portrait": "Tmb_chara_01202_02_601.png"
+ },
+ {
+  "id": 250100630000,
+  "name": "赛德",
+  "avatar": "Tmb_chara_01251_01_026_s.png",
+  "portrait": "Tmb_chara_01251_01_026.png"
+ },
+ {
+  "id": 202205630001,
+  "name": "凛音",
+  "avatar": "Tmb_chara_01112_02_926_s.png",
+  "portrait": "Tmb_chara_01112_02_926.png"
+ },
+ {
+  "id": 201200210001,
+  "name": "莉瓦娜",
+  "avatar": "Tmb_chara_01102_05_902_s.png",
+  "portrait": "Tmb_chara_01102_05_902.png"
+ },
+ {
+  "id": 204105330000,
+  "name": "影狼",
+  "avatar": "Tmb_chara_01131_03_523_s.png",
+  "portrait": "Tmb_chara_01131_03_523.png"
+ },
+ {
+  "id": 204206320001,
+  "name": "狮樱",
+  "avatar": "Tmb_chara_01132_05_913_s.png",
+  "portrait": "Tmb_chara_01132_05_913.png"
+ },
+ {
+  "id": 204204630001,
+  "name": "萨维亚",
+  "avatar": "Tmb_chara_01132_03_926_s.png",
+  "portrait": "Tmb_chara_01132_03_926.png"
+ },
+ {
+  "id": 206308510000,
+  "name": "银莲",
+  "avatar": "Tmb_chara_01142_01_805_s.png",
+  "portrait": "Tmb_chara_01142_01_805.png"
+ },
+ {
+  "id": 102208110000,
+  "name": "卡米尔",
+  "avatar": "Tmb_chara_01012_09_801_s.png",
+  "portrait": "Tmb_chara_01012_09_801.png"
+ },
+ {
+  "id": 201200510001,
+  "name": "雅蓓妮斯",
+  "avatar": "Tmb_chara_01102_03_905_s.png",
+  "portrait": "Tmb_chara_01102_03_905.png"
+ },
+ {
+  "id": 201201630000,
+  "name": "莉娜莉亚",
+  "avatar": "Tmb_chara_01102_09_326_s.png",
+  "portrait": "Tmb_chara_01102_09_326.png"
+ },
+ {
+  "id": 201104610001,
+  "name": "吉拉德",
+  "avatar": "Tmb_chara_01101_03_926_s.png",
+  "portrait": "Tmb_chara_01101_03_926.png"
+ },
+ {
+  "id": 202202110000,
+  "name": "艾妮琪",
+  "avatar": "Tmb_chara_01212_01_901_s.png",
+  "portrait": "Tmb_chara_01212_01_901.png"
+ },
+ {
+  "id": 201201110001,
+  "name": "贝卡南",
+  "avatar": "Tmb_chara_01202_01_901_s.png",
+  "portrait": "Tmb_chara_01202_01_901.png"
+ },
+ {
+  "id": 801106210000,
+  "name": "无名人类武士",
+  "avatar": "Tmb_chara_01001_07_612_s.png",
+  "portrait": "Tmb_chara_01001_07_612.png"
+ },
+ {
+  "id": 202106110000,
+  "name": "宵藏",
+  "avatar": "Tmb_chara_01111_07_601_s.png",
+  "portrait": "Tmb_chara_01111_07_601.png"
+ },
+ {
+  "id": 202202230001,
+  "name": "爱丽丝",
+  "avatar": "Tmb_chara_01112_01_922_s.png",
+  "portrait": "Tmb_chara_01112_01_922.png"
+ },
+ {
+  "id": 203207210000,
+  "name": "尤尔萨",
+  "avatar": "Tmb_chara_01122_01_702_s.png",
+  "portrait": "Tmb_chara_01122_01_702.png"
+ },
+ {
+  "id": 102107420000,
+  "name": "海因里科",
+  "avatar": "Tmb_chara_01011_06_714_s.png",
+  "portrait": "Tmb_chara_01011_06_714.png"
+ },
+ {
+  "id": 102201630001,
+  "name": "米拉娜",
+  "avatar": "Tmb_chara_01012_03_926_s.png",
+  "portrait": "Tmb_chara_01012_03_926.png"
+ },
+ {
+  "id": 202103120000,
+  "name": "艾尔文",
+  "avatar": "Tmb_chara_01111_05_113_s.png",
+  "portrait": "Tmb_chara_01111_05_113.png"
+ },
+ {
+  "id": 201100620000,
+  "name": "基利昂",
+  "avatar": "Tmb_chara_01101_07_013_s.png",
+  "portrait": "Tmb_chara_01101_07_013.png"
+ },
+ {
+  "id": 101203110001,
+  "name": "亚莎",
+  "avatar": "Tmb_chara_01002_02_901_s.png",
+  "portrait": "Tmb_chara_01002_02_901.png"
+ },
+ {
+  "id": 204205430000,
+  "name": "柚奈壬姬",
+  "avatar": "Tmb_chara_01132_07_524_s.png",
+  "portrait": "Tmb_chara_01132_07_524.png"
+ },
+ {
+  "id": 204201520001,
+  "name": "黛波拉",
+  "avatar": "Tmb_chara_01132_02_915_s.png",
+  "portrait": "Tmb_chara_01132_02_915.png"
+ },
+ {
+  "id": 201102130000,
+  "name": "拉斐洛",
+  "avatar": "Tmb_chara_01101_05_221_s.png",
+  "portrait": "Tmb_chara_01101_05_221.png"
+ },
+ {
+  "id": 204104630000,
+  "name": "迦鲁巴多斯",
+  "avatar": "Tmb_chara_01131_01_424_s.png",
+  "portrait": "Tmb_chara_01131_01_424.png"
+ },
+ {
+  "id": 201203420001,
+  "name": "叶卡捷琳娜",
+  "avatar": "Tmb_chara_01102_01_914_s.png",
+  "portrait": "Tmb_chara_01102_01_914.png"
+ },
+ {
+  "id": 104200110001,
+  "name": "克洛艾",
+  "avatar": "Tmb_chara_01032_01_901_s.png",
+  "portrait": "Tmb_chara_01032_01_901.png"
+ },
+ {
+  "id": 101202410001,
+  "name": "玛丽安娜",
+  "avatar": "Tmb_gasha_01002_71_913_s.png",
+  "portrait": "Tmb_gasha_01002_71_913.png"
+ },
+ {
+  "id": 801205330000,
+  "name": "无名人类女忍者",
+  "avatar": "Tmb_chara_01002_06_513_s.png",
+  "portrait": "Tmb_chara_01002_06_513.png"
+ },
+ {
+  "id": 204206320000,
+  "name": "狮樱",
+  "avatar": "Tmb_chara_01132_05_613_s.png",
+  "portrait": "Tmb_chara_01132_05_613.png"
+ },
+ {
+  "id": 103106410000,
+  "name": "武源",
+  "avatar": "Tmb_chara_01021_07_624_s.png",
+  "portrait": "Tmb_chara_01021_07_624.png"
+ },
+ {
+  "id": 202103530001,
+  "name": "亚当",
+  "avatar": "Tmb_chara_01111_01_925_s.png",
+  "portrait": "Tmb_chara_01111_01_925.png"
+ },
+ {
+  "id": 203101320000,
+  "name": "奥尔德里克",
+  "avatar": "Tmb_chara_01121_05_313_s.png",
+  "portrait": "Tmb_chara_01121_05_313.png"
+ },
+ {
+  "id": 201200210000,
+  "name": "莉瓦娜",
+  "avatar": "Tmb_chara_01102_05_002_s.png",
+  "portrait": "Tmb_chara_01102_05_002.png"
+ },
+ {
+  "id": 202203630000,
+  "name": "夏莉莉妮雅",
+  "avatar": "Tmb_chara_01112_03_126_s.png",
+  "portrait": "Tmb_chara_01112_03_126.png"
+ },
+ {
+  "id": 202101420000,
+  "name": "阿尔博里斯",
+  "avatar": "Tmb_gasha_01111_03_314_s.png",
+  "portrait": "Tmb_gasha_01111_03_314.png"
+ },
+ {
+  "id": 201201110000,
+  "name": "贝卡南",
+  "avatar": "Tmb_chara_01202_01_101_s.png",
+  "portrait": "Tmb_chara_01202_01_101.png"
+ },
+ {
+  "id": 201100720000,
+  "name": "伊亚玛斯",
+  "avatar": "Tmb_chara_01201_01_610_s.png",
+  "portrait": "Tmb_chara_01201_01_610.png"
+ },
+ {
+  "id": 204204630000,
+  "name": "萨维亚",
+  "avatar": "Tmb_gasha_01132_03_426_s.png",
+  "portrait": "Tmb_gasha_01132_03_426.png"
+ },
+ {
+  "id": 202205630000,
+  "name": "凛音",
+  "avatar": "Tmb_gasha_01112_02_526_s.png",
+  "portrait": "Tmb_gasha_01112_02_526.png"
+ },
+ {
+  "id": 101105630000,
+  "name": "切羽",
+  "avatar": "Tmb_chara_01001_06_526_s.png",
+  "portrait": "Tmb_chara_01001_06_526.png"
+ },
+ {
+  "id": 203102620000,
+  "name": "红胡子",
+  "avatar": "Tmb_gasha_01121_03_216_s.png",
+  "portrait": "Tmb_gasha_01121_03_216.png"
+ },
+ {
+  "id": 102203120001,
+  "name": "芙尔特",
+  "avatar": "Tmb_gasha_01012_71_912_s.png",
+  "portrait": "Tmb_gasha_01012_71_912.png"
+ },
+ {
+  "id": 201200510000,
+  "name": "雅蓓妮斯",
+  "avatar": "Tmb_chara_01102_03_005_s.png",
+  "portrait": "Tmb_chara_01102_03_005.png"
+ },
+ {
+  "id": 201104610000,
+  "name": "吉拉德",
+  "avatar": "Tmb_chara_01101_03_426_s.png",
+  "portrait": "Tmb_chara_01101_03_426.png"
+ },
+ {
+  "id": 804201530000,
+  "name": "无名兽人女盗贼",
+  "avatar": "Tmb_chara_01032_08_32_s.png",
+  "portrait": "Tmb_chara_01032_08_32.png"
+ },
+ {
+  "id": 803104420000,
+  "name": "无名矮人骑士",
+  "avatar": "Tmb_chara_01021_05_414_s.png",
+  "portrait": "Tmb_chara_01021_05_414.png"
+ },
+ {
+  "id": 802203620000,
+  "name": "无名精灵女法师",
+  "avatar": "Tmb_chara_01012_08_106_s.png",
+  "portrait": "Tmb_chara_01012_08_106.png"
+ },
+ {
+  "id": 802102630000,
+  "name": "无名精灵僧侣",
+  "avatar": "Tmb_chara_01011_08_226_s.png",
+  "portrait": "Tmb_chara_01011_08_226.png"
+ },
+ {
+  "id": 801202110000,
+  "name": "无名人类女僧侣",
+  "avatar": "Tmb_chara_01002_08_20_s.png",
+  "portrait": "Tmb_chara_01002_08_20.png"
+ },
+ {
+  "id": 801100220000,
+  "name": "无名人类战士",
+  "avatar": "Tmb_chara_01001_08_025_s.png",
+  "portrait": "Tmb_chara_01001_08_025.png"
+ },
+ {
+  "id": 204201520000,
+  "name": "黛波拉",
+  "avatar": "Tmb_chara_01132_01_31_s.png",
+  "portrait": "Tmb_chara_01132_01_31.png"
+ },
+ {
+  "id": 203100130000,
+  "name": "哲鲁夫",
+  "avatar": "Tmb_chara_01121_01_02_s.png",
+  "portrait": "Tmb_chara_01121_01_02.png"
+ },
+ {
+  "id": 202202230000,
+  "name": "爱丽丝",
+  "avatar": "Tmb_chara_01112_01_22_s.png",
+  "portrait": "Tmb_chara_01112_01_22.png"
+ },
+ {
+  "id": 202103530000,
+  "name": "亚当",
+  "avatar": "Tmb_chara_01111_01_12_s.png",
+  "portrait": "Tmb_chara_01111_01_12.png"
+ },
+ {
+  "id": 201204110001,
+  "name": "拉纳维尔",
+  "avatar": "Tmb_chara_01102_71_901_s.png",
+  "portrait": "Tmb_chara_01102_71_901.png"
+ },
+ {
+  "id": 201204110000,
+  "name": "拉纳维尔",
+  "avatar": "Tmb_chara_01102_02_40_s.png",
+  "portrait": "Tmb_chara_01102_02_40.png"
+ },
+ {
+  "id": 201203420000,
+  "name": "叶卡捷琳娜",
+  "avatar": "Tmb_chara_01102_01_11_s.png",
+  "portrait": "Tmb_chara_01102_01_11.png"
+ },
+ {
+  "id": 104204120000,
+  "name": "芭芭拉",
+  "avatar": "Tmb_chara_01032_05_41_s.png",
+  "portrait": "Tmb_chara_01032_05_41.png"
+ },
+ {
+  "id": 104201330000,
+  "name": "阿米莉娅",
+  "avatar": "Tmb_chara_01032_03_32_s.png",
+  "portrait": "Tmb_chara_01032_03_32.png"
+ },
+ {
+  "id": 104200110000,
+  "name": "克洛艾",
+  "avatar": "Tmb_chara_01032_01_00_s.png",
+  "portrait": "Tmb_chara_01032_01_00.png"
+ },
+ {
+  "id": 103104110000,
+  "name": "埃卡特",
+  "avatar": "Tmb_chara_01021_05_40_s.png",
+  "portrait": "Tmb_chara_01021_05_40.png"
+ },
+ {
+  "id": 103102510000,
+  "name": "瓦尔多尔",
+  "avatar": "Tmb_chara_01021_04_20_s.png",
+  "portrait": "Tmb_chara_01021_04_20.png"
+ },
+ {
+  "id": 103101330000,
+  "name": "巴克什",
+  "avatar": "Tmb_chara_01021_03_32_s.png",
+  "portrait": "Tmb_chara_01021_03_32.png"
+ },
+ {
+  "id": 103100420000,
+  "name": "本杰明",
+  "avatar": "Tmb_chara_01021_01_01_s.png",
+  "portrait": "Tmb_chara_01021_01_01.png"
+ },
+ {
+  "id": 102204210000,
+  "name": "欧拉莉亚",
+  "avatar": "Tmb_chara_01012_05_40_s.png",
+  "portrait": "Tmb_chara_01012_05_40.png"
+ },
+ {
+  "id": 102203120000,
+  "name": "芙尔特",
+  "avatar": "Tmb_chara_01012_02_11_s.png",
+  "portrait": "Tmb_chara_01012_02_11.png"
+ },
+ {
+  "id": 102202530000,
+  "name": "嘉莉娜",
+  "avatar": "Tmb_chara_01012_04_22_s.png",
+  "portrait": "Tmb_chara_01012_04_22.png"
+ },
+ {
+  "id": 102201630000,
+  "name": "米拉娜",
+  "avatar": "Tmb_chara_01012_03_32_s.png",
+  "portrait": "Tmb_chara_01012_03_32.png"
+ },
+ {
+  "id": 102200520000,
+  "name": "艾莉赛",
+  "avatar": "Tmb_chara_01012_01_01_s.png",
+  "portrait": "Tmb_chara_01012_01_01.png"
+ },
+ {
+  "id": 102200220000,
+  "name": "奥利芙",
+  "avatar": "Tmb_chara_01012_00_01_s.png",
+  "portrait": "Tmb_chara_01012_00_01.png"
+ },
+ {
+  "id": 102104510000,
+  "name": "埃尔多拉多",
+  "avatar": "Tmb_chara_01011_05_40_s.png",
+  "portrait": "Tmb_chara_01011_05_40.png"
+ },
+ {
+  "id": 102103320000,
+  "name": "迪诺",
+  "avatar": "Tmb_chara_01011_02_11_s.png",
+  "portrait": "Tmb_chara_01011_02_11.png"
+ },
+ {
+  "id": 102102510000,
+  "name": "埃米尔",
+  "avatar": "Tmb_chara_01011_04_20_s.png",
+  "portrait": "Tmb_chara_01011_04_20.png"
+ },
+ {
+  "id": 102101220000,
+  "name": "菲利普",
+  "avatar": "Tmb_chara_01011_03_31_s.png",
+  "portrait": "Tmb_chara_01011_03_31.png"
+ },
+ {
+  "id": 102100630000,
+  "name": "埃尔达",
+  "avatar": "Tmb_chara_01011_01_02_s.png",
+  "portrait": "Tmb_chara_01011_01_02.png"
+ },
+ {
+  "id": 101204520000,
+  "name": "克拉丽莎",
+  "avatar": "Tmb_chara_01002_05_41_s.png",
+  "portrait": "Tmb_chara_01002_05_41.png"
+ },
+ {
+  "id": 101203110000,
+  "name": "亚莎",
+  "avatar": "Tmb_chara_01002_02_10_s.png",
+  "portrait": "Tmb_chara_01002_02_10.png"
+ },
+ {
+  "id": 101202410000,
+  "name": "玛丽安娜",
+  "avatar": "Tmb_chara_01002_04_21_s.png",
+  "portrait": "Tmb_chara_01002_04_21.png"
+ },
+ {
+  "id": 101201230000,
+  "name": "薇薇安娜",
+  "avatar": "Tmb_chara_01002_03_32_s.png",
+  "portrait": "Tmb_chara_01002_03_32.png"
+ },
+ {
+  "id": 101200320000,
+  "name": "奥菲丽雅",
+  "avatar": "Tmb_chara_01002_01_01_s.png",
+  "portrait": "Tmb_chara_01002_01_01.png"
+ },
+ {
+  "id": 101104110000,
+  "name": "亚历克斯",
+  "avatar": "Tmb_chara_01001_05_40_s.png",
+  "portrait": "Tmb_chara_01001_05_40.png"
+ },
+ {
+  "id": 101103330000,
+  "name": "耶米勒",
+  "avatar": "Tmb_chara_01001_02_12_s.png",
+  "portrait": "Tmb_chara_01001_02_12.png"
+ },
+ {
+  "id": 101102410000,
+  "name": "丹尼尔",
+  "avatar": "Tmb_chara_01001_04_20_s.png",
+  "portrait": "Tmb_chara_01001_04_20.png"
+ },
+ {
+  "id": 101101420000,
+  "name": "让",
+  "avatar": "Tmb_chara_01001_03_31_s.png",
+  "portrait": "Tmb_chara_01001_03_31.png"
+ },
+ {
+  "id": 101100630000,
+  "name": "甘道夫",
+  "avatar": "Tmb_chara_01001_01_02_s.png",
+  "portrait": "Tmb_chara_01001_01_02.png"
+ },
+ {
+  "id": 101100430000,
+  "name": "加斯顿",
+  "avatar": "Tmb_chara_01001_00_02_s.png",
+  "portrait": "Tmb_chara_01001_00_02.png"
+ }
+]

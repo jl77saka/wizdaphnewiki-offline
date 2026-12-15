@@ -1,0 +1,96 @@
+<div id="__guide_root"><div class="mw-content-ltr mw-parser-output" dir="ltr" lang="zh-Hans"><p>诅咒之轮是游戏中的核心系统，在第一章二周目到达4层时可以解锁
+</p><p>解锁后，玩家可以使用诅咒之轮自由的在各个游戏节点进行回溯跳转，以此来达成不同选择分支的剧情，或是重复完成委托获取奖励等
+</p>
+<div aria-labelledby="mw-toc-heading" class="toc" id="toc" role="navigation"><input class="toctogglecheckbox" id="toctogglecheckbox" role="button" style="display:none" type="checkbox"/><div class="toctitle" dir="ltr" lang="zh-Hans"><h2 id="mw-toc-heading">目录</h2><span class="toctogglespan"><label class="toctogglelabel" for="toctogglecheckbox"></label></span></div>
+<ul>
+<li class="toclevel-1 tocsection-1"><a href="#总述"><span class="tocnumber">1</span> <span class="toctext">总述</span></a></li>
+<li class="toclevel-1 tocsection-2"><a href="#机制解说"><span class="tocnumber">2</span> <span class="toctext">机制解说</span></a></li>
+<li class="toclevel-1 tocsection-3"><a href="#回溯机制"><span class="tocnumber">3</span> <span class="toctext">回溯机制</span></a></li>
+<li class="toclevel-1 tocsection-4"><a href="#读档"><span class="tocnumber">4</span> <span class="toctext">读档</span></a></li>
+<li class="toclevel-1 tocsection-5"><a href="#存档"><span class="tocnumber">5</span> <span class="toctext">存档</span></a></li>
+<li class="toclevel-1 tocsection-6"><a href="#应用实例"><span class="tocnumber">6</span> <span class="toctext">应用实例</span></a>
+<ul>
+<li class="toclevel-2 tocsection-7"><a href="#豪雪地带"><span class="tocnumber">6.1</span> <span class="toctext">豪雪地带</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1 tocsection-8"><a href="#常见情况解释"><span class="tocnumber">7</span> <span class="toctext">常见情况解释</span></a>
+<ul>
+<li class="toclevel-2 tocsection-9"><a href="#贸易水路狗男女分支回收"><span class="tocnumber">7.1</span> <span class="toctext">贸易水路狗男女分支回收</span></a></li>
+<li class="toclevel-2 tocsection-10"><a href="#豪雪地带狼王的再次挑战"><span class="tocnumber">7.2</span> <span class="toctext">豪雪地带狼王的再次挑战</span></a></li>
+<li class="toclevel-2 tocsection-11"><a href="#豪雪地带雪莓分支回收"><span class="tocnumber">7.3</span> <span class="toctext">豪雪地带雪莓分支回收</span></a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="总述"><span id=".E6.80.BB.E8.BF.B0"></span>总述</h2></div>
+<ul><li>游戏中一旦完成剧情发展特定的条件，就会被收录进诅咒之轮节点的分支，已收录的分支，在后续游玩时可以通过诅咒之轮快速切换不同结果进行回溯游玩。本站中也有收集各个分支的情况，请参考各个章节对应的子条目。</li>
+<li>除了完美结局所需的分支外，目前其他的分支仅供收集，如果你不想收集分支，那么完全可以不去理会</li>
+<li>第二章开始的势力委托分支，想收入诅咒之轮，必须在完成势力委托后，击败本章大异形触发章节结束动画才能被收录，比较麻烦。如果你不想收集分支，可以参考本站的攻略只完成拿指明灯的分支</li>
+<li>游戏中有许多可刷新奖励，包括冒险者的骸骨、<span class="item-inline" data-id="" data-name="灵药">灵药</span>等重要消耗品，以及一些特殊装备，委托奖励。想要重复获取这些奖励，必须通过诅咒之轮进行重置才会刷新。详细的重置方法，请查看<a class="guide-link" data-guide="可刷新奖励" href="javascript:void(0)" title="可刷新奖励">可刷新奖励</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="机制解说"><span id=".E6.9C.BA.E5.88.B6.E8.A7.A3.E8.AF.B4"></span>机制解说</h2></div>
+<p><span class="text-light">以下说明，并非官方公布，而是根据游戏理解、实际测试整理而成，与实际设定可能有偏差，仅供参考</span>
+</p><p><span class="text-red-400">对机制不感兴趣的话，可以直接跳到<a href="#应用实例">实例</a>部分进行应用</span>
+</p><p>诅咒之轮的机制，就是将指定的一些旗标调整为对应状态
+</p>
+<ul><li>每个「节点」都是一个存档点。每个存档点都会对应数个旗标的存储</li>
+<li>「分支」是一种可选旗标，在跳转节点时，可以根据选择切换到不同旗标上</li>
+<li>非分支的旗标包括但不限于：委托进度相关旗标、交互物逆转情况、固定宝箱开取情况等等</li>
+<li>每次回溯时，会根据情况调整各个旗标的状态</li></ul>
+<div class="max-w-[600px] px-4 p-2 my-4 bg-black/50 border border-[#debe79]/50 rounded text-sm">
+<p>「旗标（Flag）」是游戏开发中，经常使用的概念，它是用于保存用户操作结果的标记，例如：一个宝箱是否打开，一个NPC是否对话过，玩家在选项中选了第几个等
+</p><p>例如初始的奈落中，一个特定的落石是否被逆转，就是一个旗标。默认为关，当玩家在游戏中逆转了这个落石后，就会被置为开，这个旗标会作为游戏存档的一部分被保存
+</p>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="回溯机制"><span id=".E5.9B.9E.E6.BA.AF.E6.9C.BA.E5.88.B6"></span>回溯机制</h2></div>
+<p>游戏在回溯机制上的实现逻辑十分混沌，根据跳转前后的2个节点的不同，会有多种回溯结果。以下为目前总结出来的规律
+</p><p>每章都有三个特殊节点：
+</p>
+<ul><li>每章的第一个节点为「重置地图」节点，跳转到此节点或更早的节点时，本章的所有地图都会变为半透明，并且随机地块会重新随机</li>
+<li>每章的第二个节点为「重置章节」节点，跳转到此节点或更早的节点时，本章的所有旗标都会清理掉</li>
+<li>每章的最后一个节点为「通关」节点，在跳转时有一些特别情况，请参考下文描述</li>
+<li>其他中间的节点为「章内」节点</li></ul>
+<p>在每章中间的节点跳转到同一章节时：
+</p>
+<ul><li><span class="text-light">往前跳</span>：<span class="text-red-400">触发读档</span>，并重置目标节点之后<span class="text-red-400">（但不包括目标节点）</span>的所有旗标状态</li>
+<li><span class="text-light">原地跳</span>：<span class="text-red-400">触发读档</span>，不会变化任何旗标状态，仅会变更队伍位置到存档点</li>
+<li><span class="text-light">往后跳</span>：保存当前所有旗标状态，当前节点之后的节点的旗标仅应用分支旗标</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="读档"><span id=".E8.AF.BB.E6.A1.A3"></span>读档</h2></div>
+<p>如前文所述，只有<span class="text-light">往前跳</span>和<span class="text-light">原地跳</span>会触发读档，想要读取某个节点存档最简单的方式就是：<span class="text-light">直接连续跳两次该节点</span>
+</p><p>触发「读档」机制后：
+</p>
+<ul><li>会还原：「存档」时的「哈肯加护」和部分「可交互物」旗标</li>
+<li>不会还原：「委托进度」旗标，所以读档后可以重新接取该节点会刷新的委托</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="存档"><span id=".E5.AD.98.E6.A1.A3"></span>存档</h2></div>
+<p>当游戏进行诅咒之轮节点时，小地图的左侧或是下侧会出现诅咒之轮动画图标，此时表示进行了存档
+</p><p>存档可以更新，对于想更新存档的节点，需要回溯到其上一个节点，然后重新跑到目标节点的存档点触发诅咒之轮图标进行存档更新
+</p>
+<div class="mw-heading mw-heading2"><h2 id="应用实例"><span id=".E5.BA.94.E7.94.A8.E5.AE.9E.E4.BE.8B"></span>应用实例</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="豪雪地带"><span id=".E8.B1.AA.E9.9B.AA.E5.9C.B0.E5.B8.A6"></span>豪雪地带</h3></div>
+<p>豪雪地带行程7可以刷取裂地装备，行程9有数个可重置的固定宝箱可以周期性获取妖异杂物，但这两个地图都有较多「可交互物」，正常回溯每次都要重新开，十分麻烦，以下方法可以将「可交互物」存档到已开的状态，方便使用
+</p>
+<table class="wikitable"><tbody><tr><th class="md:min-w-[2.5em]">1</th><td>回溯到<span class="text-light">《穿越矿山》</span></td></tr><tr><th>2</th><td>将行程7所有黑岩都凿开</td></tr><tr><th>3</th><td>将行程9所有树桩都逆转（左侧1个，右侧2个）</td></tr><tr><th>4</th><td>走到行程9小屋附近，触发诅咒之轮存档</td></tr></tbody></table>
+<p>之后每次使用时
+</p>
+<table class="wikitable"><tbody><tr><th class="md:min-w-[2.5em]">1</th><td>回溯到<span class="text-light">《豪雪地带的入口》</span></td></tr><tr><th>2</th><td>回溯到<span class="text-light">《小屋中的小憩》</span>或<span class="text-light">《美丽矿石的真相》</span></td></tr><tr><th>3</th><td>再回溯到<span class="text-light">《小屋中的小憩》</span>，此时打开地图，会发现行程9的树都是逆转完的状态，同样行程7的黑岩也都是凿开的状态。如果目标是刷缘，到此就可以开始刷了</td></tr><tr><th>4</th><td>再次回溯到<span class="text-light">《美丽矿石的真相》</span>，激活大哈肯以便安全复活，然后开始到行程7或行程9刷取杂物</td></tr></tbody></table>
+<p>理论上也可以存到<span class="text-light">《美丽矿石的真相》</span>节点，但是需要注意每次重新打主线刷取月更奖励时，节点存档会被覆盖的问题
+</p>
+<div class="mw-heading mw-heading2"><h2 id="常见情况解释"><span id=".E5.B8.B8.E8.A7.81.E6.83.85.E5.86.B5.E8.A7.A3.E9.87.8A"></span>常见情况解释</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="贸易水路狗男女分支回收"><span id=".E8.B4.B8.E6.98.93.E6.B0.B4.E8.B7.AF.E7.8B.97.E7.94.B7.E5.A5.B3.E5.88.86.E6.94.AF.E5.9B.9E.E6.94.B6"></span>贸易水路狗男女分支回收</h3></div>
+<p>狗男女分支的起点是在「七号街」，「七号街」对应的诅咒之轮节点是<span class="text-light">《巨型大帆船》</span>
+</p><p>如果在完成某一分支后，直接回溯到<span class="text-light">《巨型大帆船》</span>，基于前面<span class="text-light">往前跳</span>的说明（会重置目标节点之后<span class="text-red-400">（不包括目标节点）</span>的所有旗标状态），重置时并不包括目标节点，因此这样跳是无法重置「七号街」里的各个旗标的。必须跳到更之前的节点，再<span class="text-light">往后跳</span>到<span class="text-light">《巨型大帆船》</span>或更靠后的节点，才能重新改变狗男女的命运
+</p>
+<div class="mw-heading mw-heading3"><h3 id="豪雪地带狼王的再次挑战"><span id=".E8.B1.AA.E9.9B.AA.E5.9C.B0.E5.B8.A6.E7.8B.BC.E7.8E.8B.E7.9A.84.E5.86.8D.E6.AC.A1.E6.8C.91.E6.88.98"></span>豪雪地带狼王的再次挑战</h3></div>
+<p>行程6的狼王难度较高，首次攻略时如果没打过跑回城，想要再次挑战时，只需要直接从城镇中回溯到<span class="text-light">《湖畔的营地》</span>节点即可
+</p><p>这是因为前述的<span class="text-light">原地跳</span>规则（不变化任何旗标状态，仅会变更队伍位置到存档点）。「雪莓委托已完成」是一个旗标，<span class="text-light">原地跳</span>节点时，不会清除该旗标，因此回溯到泉水后依然是完成委托的状态，可以直接挑战Boss
+</p><p>但如果中间有回溯到更之前的节点，就会触发<span class="text-light">往前跳</span>规则而重置掉雪莓委托的完成情况，下次回溯到<span class="text-light">《湖畔的营地》</span>时，就需要重新接取雪莓委托
+</p>
+<div class="mw-heading mw-heading3"><h3 id="豪雪地带雪莓分支回收"><span id=".E8.B1.AA.E9.9B.AA.E5.9C.B0.E5.B8.A6.E9.9B.AA.E8.8E.93.E5.88.86.E6.94.AF.E5.9B.9E.E6.94.B6"></span>豪雪地带雪莓分支回收</h3></div>
+<p>四周目掌握了逆转虚石，如果你想回收「于湖畔南的群生地搜集」这个分支时，很可能会回收失败，其原因通常是「你是从后往前跳」的节点
+</p><p><span class="text-light">往前跳</span>很容易触发「读档」机制。读取到存档中，你大概率会持有<span class="item-inline" data-id="" data-name="满满一筐雪莓">满满一筐雪莓</span>，而游戏判定是如果你持有该物品，不论用哪种方式完成委托，都会视为是「从酒馆男子那里得到的」，从而无法回收分支。
+</p><p>因此回收分支时，需要从章节的开始节点，<span class="text-light">往后跳</span>到<span class="text-light">《暴风雪彼端的小哈肯》</span>，然后完成委托进行回收
+</p>
+
+
+
+
+</div></div>
