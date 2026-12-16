@@ -6,18 +6,18 @@ An **offline desktop / Android / iOS (PWA) encyclopedia app** built from the Chi
 
 ## Download
 
-Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest)**:
+Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/latest)**:
 
 | Platform | File | Notes |
 |---|---|---|
 | Windows | `wizapp.exe` | Double-click to run. Python is NOT required; opens in your default browser |
 | Android | `wizapp-android-v1.3.apk` | Android 7.0+ (API 24); install and run (in-place update keeps local data) |
-| iPhone / iPad (PWA) | [Open web app](https://jl77saka.github.io/wizdaphne-offline/) | No jailbreak / signing needed: open in Safari → Share → **Add to Home Screen** |
+| iPhone / iPad (PWA) | [Open web app](https://jl77saka.github.io/wizdaphnewiki-offline/) | No jailbreak / signing needed: open in Safari → Share → **Add to Home Screen** |
 
 > The Android version has the same features as the Windows version. The first launch may take a few seconds while resources are unpacked.
 
 ### iPhone / iPad (PWA) instructions
-1. Open <https://jl77saka.github.io/wizdaphne-offline/> in **Safari**;
+1. Open <https://jl77saka.github.io/wizdaphnewiki-offline/> in **Safari**;
 2. Tap **Share → Add to Home Screen** — a "达芙妮图鉴" icon will appear and launch as a full-screen standalone app;
 3. The core shell is cached on first load and works offline; data pages/images are cached as you view them;
 4. Ratings, reward timer and achievements are stored in the Home Screen web app's local storage (separate from Safari tabs — always open from the Home Screen icon). Use Export / Import in the timer page to back up timer data.
@@ -64,11 +64,9 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 
 ## Model Source & Attribution
 
-The 3D models shown in the Models tab are mainly from Sketchfab creator **fiststate**:
+The 3D models shown in the Models tab are a series of works by Sketchfab creator **fiststate** (e.g. "Tessa - Wizardry Variants Daphne" — <https://skfb.ly/pH7X7>, "Savia - Wizardry Variants Daphne" — <https://skfb.ly/pH7WU>, each model has its own Sketchfab page), licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**: <http://creativecommons.org/licenses/by/4.0/>.
 
-> "Tessa - Wizardry Variants Daphne" (<https://skfb.ly/pH7X7>) by fiststate is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>).
-
-That is the **Creative Commons Attribution 4.0 (CC BY 4.0)** license. All model copyrights belong to their original author; this app is an unofficial offline fan guide. The same attribution notice is shown at the bottom of the in-app Models page.
+All model copyrights belong to their original author; this app is an unofficial offline fan guide. The same author and license attribution is shown at the bottom of the in-app Models page.
 
 ## Data Storage
 
@@ -110,5 +108,5 @@ Using Android SDK (platform 34 / build-tools 34.0.0) and JDK 17:
 ## Data Source & Disclaimer
 
 - Data and images were scraped from the [Wizardry Variants Daphne Chinese Wiki](https://wizdaphne.huijiwiki.com) (Data namespace + main-namespace guide pages).
-- 3D models are from Sketchfab creator [fiststate](https://skfb.ly/pH7X7), licensed under CC BY 4.0 (see "Model Source & Attribution" above).
+- 3D models are by Sketchfab creator **fiststate**, licensed under CC BY 4.0 (see "Model Source & Attribution" above).
 - This is an unofficial fan-made offline tool, not affiliated with the game or the wiki. All game content, images and related materials belong to their respective rights holders; for study and personal use only.

@@ -133,12 +133,13 @@ items.sort(key=lambda x: (order[x["category"]], x["name"], x["sub"]))
 
 manifest = {
     "attribution": {
-        "title": "Tessa - Wizardry Variants Daphne",
         "author": "fiststate",
-        "url": "https://skfb.ly/pH7X7",
         "license": "Creative Commons Attribution (CC BY 4.0)",
         "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
-        "text_en": '"Tessa - Wizardry Variants Daphne" (https://skfb.ly/pH7X7) by fiststate is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).',
+        "examples": [
+            {"title": "Tessa - Wizardry Variants Daphne", "url": "https://skfb.ly/pH7X7"},
+            {"title": "Savia - Wizardry Variants Daphne", "url": "https://skfb.ly/pH7WU"},
+        ],
     },
     "categories": [{"id": c[0], "label": c[1]} for c in CATS],
     "models": items,

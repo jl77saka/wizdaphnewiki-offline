@@ -1,5 +1,5 @@
 /* 离线缓存 Service Worker（GitHub Pages PWA 使用） */
-const CACHE_NAME = 'wizdaphne-pwa-v2';
+const CACHE_NAME = 'wizdaphne-pwa-v3';
 const CORE_ASSETS = [
   './', './index.html',
   './style.css', './v2.css', './timer.css', './more.css', './guide.css', './guide_util.css', './model_viewer.css',

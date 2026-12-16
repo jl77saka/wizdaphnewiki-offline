@@ -29,15 +29,20 @@
 
   function attributionHtml() {
     const a = D().attribution || {};
+    const lic = esc(a.licenseUrl || "http://creativecommons.org/licenses/by/4.0/");
+    const author = esc(a.author || "fiststate");
+    const ex = (a.examples && a.examples.length) ? a.examples : [
+      { title: "Tessa - Wizardry Variants Daphne", url: "https://skfb.ly/pH7X7" },
+    ];
+    const exZh = ex.map(e => `“${esc(e.title)}”（<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.url)}</a>）`).join("、");
+    const exEn = ex.map(e => `“${esc(e.title)}”`).join(", ");
     return `<section class="model-attribution" id="model-attribution">
       <div class="ma-title">模型来源与署名</div>
-      <p class="ma-en">“${esc(a.title || "Tessa - Wizardry Variants Daphne")}”
-        (<a href="${esc(a.url || "https://skfb.ly/pH7X7")}" target="_blank" rel="noopener noreferrer">${esc(a.url || "https://skfb.ly/pH7X7")}</a>)
-        by <strong>${esc(a.author || "fiststate")}</strong> is licensed under
-        <a href="${esc(a.licenseUrl || "http://creativecommons.org/licenses/by/4.0/")}" target="_blank" rel="noopener noreferrer">Creative Commons Attribution</a>
-        (<a href="${esc(a.licenseUrl || "http://creativecommons.org/licenses/by/4.0/")}" target="_blank" rel="noopener noreferrer">http://creativecommons.org/licenses/by/4.0/</a>).
+      <p class="ma-en">The 3D models on this page are works by Sketchfab creator <strong>${author}</strong> (e.g. ${exEn}), licensed under
+        <a href="${lic}" target="_blank" rel="noopener noreferrer">Creative Commons Attribution</a>
+        (<a href="${lic}" target="_blank" rel="noopener noreferrer">${lic}</a>).
       </p>
-      <p class="ma-zh">本页 3D 模型主要来自 Sketchfab 创作者 <strong>${esc(a.author || "fiststate")}</strong> 的作品（包括 “${esc(a.title || "Tessa - Wizardry Variants Daphne")}”），依 <a href="${esc(a.licenseUrl || "http://creativecommons.org/licenses/by/4.0/")}" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0（CC BY 4.0）</a> 许可使用。模型版权归原作者所有，本应用仅作非官方离线图鉴展示。</p>
+      <p class="ma-zh">本页 3D 模型来自 Sketchfab 创作者 <strong>${author}</strong> 的系列作品（例如 ${exZh} 等），依 <a href="${lic}" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0（CC BY 4.0）</a> 许可使用。模型版权归原作者所有，本应用仅作非官方离线图鉴展示。</p>
     </section>`;
   }
 

@@ -6,18 +6,18 @@
 
 ## 下载
 
-前往 **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest)** 下载：
+前往 **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/latest)** 下载：
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
 | Windows | `wizapp.exe` | 双击运行，无需安装 Python；自动在默认浏览器打开 |
 | Android | `wizapp-android-v1.3.apk` | Android 7.0+（API 24），安装即可使用（覆盖安装保留本地数据） |
-| iPhone / iPad（PWA） | [打开网页版](https://jl77saka.github.io/wizdaphne-offline/) | 无需越狱 / 签名：Safari 打开 → 分享 → **添加到主屏幕** |
+| iPhone / iPad（PWA） | [打开网页版](https://jl77saka.github.io/wizdaphnewiki-offline/) | 无需越狱 / 签名：Safari 打开 → 分享 → **添加到主屏幕** |
 
 > 安卓版与 Windows 版功能一致。首次启动会稍慢（需要解包资源）。
 
 ### iPhone / iPad 使用说明（PWA）
-1. 用 **Safari** 打开 <https://jl77saka.github.io/wizdaphne-offline/>；
+1. 用 **Safari** 打开 <https://jl77saka.github.io/wizdaphnewiki-offline/>；
 2. 点击底部「分享」→「添加到主屏幕」，桌面会出现「达芙妮图鉴」图标，点开即为全屏独立应用；
 3. 首次联网打开后核心页面会缓存到本地，之后可以离线使用；图片/数据页在首次查看后自动缓存；
 4. 评级、计时器、成就保存在该主屏幕应用的本地存储中（与 Safari 标签页相互独立，请始终从主屏幕图标打开）；如需备份计时器可用页面右上角「导出 / 导入」。
@@ -64,11 +64,9 @@
 
 ## 模型来源与署名
 
-模型页中的 3D 模型主要来自 Sketchfab 创作者 **fiststate** 的作品：
+模型页中的 3D 模型为 Sketchfab 创作者 **fiststate** 的系列作品（例如 "Tessa - Wizardry Variants Daphne"、<https://skfb.ly/pH7X7>，"Savia - Wizardry Variants Daphne"、<https://skfb.ly/pH7WU> 等，各模型有各自的 Sketchfab 页面），均依 **Creative Commons Attribution 4.0（CC BY 4.0）** 许可使用：<http://creativecommons.org/licenses/by/4.0/>。
 
-> "Tessa - Wizardry Variants Daphne" (<https://skfb.ly/pH7X7>) by fiststate is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>).
-
-即依 **Creative Commons Attribution 4.0（CC BY 4.0）** 许可使用。模型版权归原作者所有，本应用仅作非官方离线图鉴展示；应用内「模型」页底部同样注明了该署名信息。
+模型版权归原作者所有，本应用仅作非官方离线图鉴展示；应用内「模型」页底部同样注明了作者与许可署名信息。
 
 ## 数据保存说明
 
@@ -110,5 +108,5 @@ pyinstaller --onefile --noconsole --clean --name wizapp \
 ## 数据来源与免责声明
 
 - 数据与图片抓取自 [巫术达芙妮中文维基](https://wizdaphne.huijiwiki.com)（Data 命名空间 + 主页攻略页面）。
-- 3D 模型来自 Sketchfab 创作者 [fiststate](https://skfb.ly/pH7X7)，依 CC BY 4.0 许可使用（详见上文「模型来源与署名」）。
+- 3D 模型来自 Sketchfab 创作者 **fiststate**，依 CC BY 4.0 许可使用（详见上文「模型来源与署名」）。
 - 本项目为爱好者制作的非官方离线工具，与游戏官方及 wiki 无关；游戏内容、图片及相关资料的版权归原权利方所有，仅供学习与交流使用。
