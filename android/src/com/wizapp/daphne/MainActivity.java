@@ -99,6 +99,7 @@ public class MainActivity extends Activity {
         if (l.endsWith(".png")) return "image/png";
         if (l.endsWith(".jpg") || l.endsWith(".jpeg")) return "image/jpeg";
         if (l.endsWith(".webp")) return "image/webp";
+        if (l.endsWith(".glb")) return "model/gltf-binary";
         if (l.endsWith(".gif")) return "image/gif";
         if (l.endsWith(".svg")) return "image/svg+xml";
         if (l.endsWith(".ico")) return "image/x-icon";

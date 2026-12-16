@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-《巫术达芙妮》（Wizardry Variants Daphne）中文维基数据的**纯离线桌面 / 安卓图鉴应用**。所有角色、技能、装备、攻略数据与图片均内置于应用，不依赖网络即可使用。
+《巫术达芙妮》（Wizardry Variants Daphne）中文维基数据的**纯离线桌面 / 安卓 / iOS（PWA）图鉴应用**。所有角色、技能、装备、攻略数据、3D 模型与图片均内置于应用，不依赖网络即可使用。
 
 ## 下载
 
@@ -11,7 +11,7 @@
 | 平台 | 文件 | 说明 |
 |---|---|---|
 | Windows | `wizapp.exe` | 双击运行，无需安装 Python；自动在默认浏览器打开 |
-| Android | `wizapp-android-v1.2.apk` | Android 7.0+（API 24），安装即可使用 |
+| Android | `wizapp-android-v1.3.apk` | Android 7.0+（API 24），安装即可使用（覆盖安装保留本地数据） |
 | iPhone / iPad（PWA） | [打开网页版](https://jl77saka.github.io/wizdaphne-offline/) | 无需越狱 / 签名：Safari 打开 → 分享 → **添加到主屏幕** |
 
 > 安卓版与 Windows 版功能一致。首次启动会稍慢（需要解包资源）。
@@ -43,6 +43,13 @@
 - **画廊**：结缘立绘 / 头像 / 全身立绘、肖像大图 / 肖像画、卡池横幅等
 - 角色技能可点击直接查看技能详情；技能、装备、敌人、物品、商店等页面之间均可互相跳转
 
+### 3D 模型查看器
+- 顶栏「模型」页：收录 47 个游戏 GLB 模型，分类为 **角色（35）/ NPC（8）/ 敌人（4）**，支持分类筛选与中英文名称搜索
+- 自由视角：左键拖动旋转、滚轮缩放、右键平移；手机单指旋转、双指缩放 / 平移
+- 预设视角（默认 / 正面 / 背面 / 左侧 / 右侧 / 俯视）、线框模式、地面网格、自动旋转、全屏、保存 PNG 截图
+- 详情页显示三角面数、网格 / 材质 / 贴图数量、文件大小与源文件名
+- 模型页底部附作者与许可署名（CC BY 4.0）
+
 ### 奖励计时器（仿 wiki DropRecorder）
 - 临期 / 预设（固定周期 + 6 个区域共 112 条）/ 自定义
 - 快速记录、修改记录时间、历史记录（最多 100 条）、最后检查时间、隐藏/显示、隐藏项过滤
@@ -54,6 +61,14 @@
 - 分组：入门与导航、迷宫与地图攻略、委托与任务、高难与活动、有缘人、职业与技能、系统与机制、特效装备、成就与其它
 - 支持页面内子页面分组折叠、标题搜索、页面内链接跳转、图片查看、Tab 切换、折叠表格等
 - 攻略中的物品 / 装备 / 技能 / 角色 / 敌人名称可点击直接打开应用内对应详情
+
+## 模型来源与署名
+
+模型页中的 3D 模型主要来自 Sketchfab 创作者 **fiststate** 的作品：
+
+> "Tessa - Wizardry Variants Daphne" (<https://skfb.ly/pH7X7>) by fiststate is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>).
+
+即依 **Creative Commons Attribution 4.0（CC BY 4.0）** 许可使用。模型版权归原作者所有，本应用仅作非官方离线图鉴展示；应用内「模型」页底部同样注明了该署名信息。
 
 ## 数据保存说明
 
@@ -69,7 +84,7 @@
 ## 项目结构
 
 ```
-├── app/                  # 离线 Web 应用（HTML/CSS/JS、数据、图片、攻略页面）
+├── app/                  # 离线 Web 应用（HTML/CSS/JS、数据、图片、攻略页面、models/ 模型与缩略图）
 ├── server.py             # Windows 版本地 HTTP 服务器（纯标准库，PyInstaller 打包入口）
 ├── default_ratings.json  # 内置默认评级（101 条）
 ├── android/              # 安卓 WebView 外壳源码（MainActivity / Manifest / 图标）
@@ -95,4 +110,5 @@ pyinstaller --onefile --noconsole --clean --name wizapp \
 ## 数据来源与免责声明
 
 - 数据与图片抓取自 [巫术达芙妮中文维基](https://wizdaphne.huijiwiki.com)（Data 命名空间 + 主页攻略页面）。
+- 3D 模型来自 Sketchfab 创作者 [fiststate](https://skfb.ly/pH7X7)，依 CC BY 4.0 许可使用（详见上文「模型来源与署名」）。
 - 本项目为爱好者制作的非官方离线工具，与游戏官方及 wiki 无关；游戏内容、图片及相关资料的版权归原权利方所有，仅供学习与交流使用。

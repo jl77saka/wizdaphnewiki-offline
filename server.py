@@ -49,6 +49,12 @@ def ratings_path():
 
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".glb": "model/gltf-binary",
+        ".webp": "image/webp",
+        ".webmanifest": "application/manifest+json",
+    }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=app_dir(), **kwargs)

@@ -1,10 +1,10 @@
 /* 离线缓存 Service Worker（GitHub Pages PWA 使用） */
-const CACHE_NAME = 'wizdaphne-pwa-v1';
+const CACHE_NAME = 'wizdaphne-pwa-v2';
 const CORE_ASSETS = [
   './', './index.html',
-  './style.css', './v2.css', './timer.css', './more.css', './guide.css', './guide_util.css',
-  './data.js', './data_default_ratings.js', './data_timer.js', './data_guide.js',
-  './app.js', './app_v2.js', './app_timer.js', './guide.js',
+  './style.css', './v2.css', './timer.css', './more.css', './guide.css', './guide_util.css', './model_viewer.css',
+  './data.js', './data_default_ratings.js', './data_timer.js', './data_guide.js', './data_models.js',
+  './app.js', './app_v2.js', './app_timer.js', './guide.js', './model_bundle.js', './models.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 

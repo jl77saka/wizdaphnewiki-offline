@@ -1,7 +1,7 @@
 {
   "name": "巫术达芙妮 · 离线图鉴",
   "short_name": "达芙妮图鉴",
-  "description": "Wizardry Variants Daphne offline guide (characters, skills, equipment, guides, timer)",
+  "description": "Wizardry Variants Daphne offline guide (characters, skills, equipment, guides, timer, 3D model viewer)",
   "lang": "zh-CN",
   "start_url": "./index.html",
   "scope": "./",

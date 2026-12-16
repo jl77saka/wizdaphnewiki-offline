@@ -83,10 +83,13 @@
     $("#view-wiki").hidden = v !== "wiki";
     $("#view-timer").hidden = v !== "timer";
     $("#view-guide").hidden = v !== "guide";
+    $("#view-models").hidden = v !== "models";
+    if (v !== "models" && window.__modelsHide) window.__modelsHide();
     if (v === "rating") renderRating();
     else if (v === "wiki") renderWiki();
     else if (v === "timer" && window.__timerShow) window.__timerShow();
     else if (v === "guide" && window.__guideShow) window.__guideShow();
+    else if (v === "models" && window.__modelsShow) window.__modelsShow();
   }
   window.__appSetView = setView;
   function gotoDetail(id) { state.wikiList = "detail"; state.detailId = id; setView("wiki"); if (window.__v2ShowCharacter) window.__v2ShowCharacter(); }

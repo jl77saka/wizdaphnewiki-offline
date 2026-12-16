@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-An **offline desktop / Android encyclopedia app** built from the Chinese wiki data of *Wizardry Variants Daphne*. All character, skill, equipment and guide data plus images are bundled inside the app — no internet connection is required.
+An **offline desktop / Android / iOS (PWA) encyclopedia app** built from the Chinese wiki data of *Wizardry Variants Daphne*. All character, skill, equipment and guide data, 3D models and images are bundled inside the app — no internet connection is required.
 
 ## Download
 
@@ -11,7 +11,7 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 | Platform | File | Notes |
 |---|---|---|
 | Windows | `wizapp.exe` | Double-click to run. Python is NOT required; opens in your default browser |
-| Android | `wizapp-android-v1.2.apk` | Android 7.0+ (API 24); install and run |
+| Android | `wizapp-android-v1.3.apk` | Android 7.0+ (API 24); install and run (in-place update keeps local data) |
 | iPhone / iPad (PWA) | [Open web app](https://jl77saka.github.io/wizdaphne-offline/) | No jailbreak / signing needed: open in Safari → Share → **Add to Home Screen** |
 
 > The Android version has the same features as the Windows version. The first launch may take a few seconds while resources are unpacked.
@@ -43,6 +43,13 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 - **Gallery**: fate illustrations/avatars/full art, portraits, gacha banners and more
 - Skills, equipment, enemies, items and shops are cross-linked across pages
 
+### 3D Model Viewer
+- **Models** tab: 47 bundled game GLB models, categorized as **Characters (35) / NPCs (8) / Enemies (4)**, with category filters and Chinese/English name search
+- Free camera: drag to orbit, wheel to zoom, right-drag to pan; touch: one-finger orbit, two-finger zoom/pan
+- Camera presets (default / front / back / left / right / top), wireframe, ground grid, auto-rotate, fullscreen, PNG screenshot
+- Detail page shows triangle count, mesh/material/texture counts, file size and source filename
+- Attribution (author and CC BY 4.0 license) is shown at the bottom of the Models page
+
 ### Reward Timer (wiki DropRecorder style)
 - Near / Presets (fixed schedules + 6 areas, 112 entries) / Custom
 - Quick record, edit timestamp, history (up to 100 records), last-check time, hide/show, hidden-item filter
@@ -54,6 +61,14 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 - Groups: Getting Started, Dungeons & Maps, Quests, Challenge & Events, Bonds, Jobs & Skills, Systems, Special Equipment, Achievements & Misc
 - Collapsible groups, title search, in-page links, images, tabbers and collapsible tables are supported
 - Inline item / equipment / skill / character / enemy names open their detail pages inside the app
+
+## Model Source & Attribution
+
+The 3D models shown in the Models tab are mainly from Sketchfab creator **fiststate**:
+
+> "Tessa - Wizardry Variants Daphne" (<https://skfb.ly/pH7X7>) by fiststate is licensed under Creative Commons Attribution (<http://creativecommons.org/licenses/by/4.0/>).
+
+That is the **Creative Commons Attribution 4.0 (CC BY 4.0)** license. All model copyrights belong to their original author; this app is an unofficial offline fan guide. The same attribution notice is shown at the bottom of the in-app Models page.
 
 ## Data Storage
 
@@ -69,7 +84,7 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 ## Project Structure
 
 ```
-├── app/                  # Offline web app (HTML/CSS/JS, data, images, guide pages)
+├── app/                  # Offline web app (HTML/CSS/JS, data, images, guide pages, models/ GLBs & thumbnails)
 ├── server.py             # Windows local HTTP server (stdlib only, PyInstaller entry)
 ├── default_ratings.json  # Embedded default ratings (101 entries)
 ├── android/              # Android WebView shell source (MainActivity / Manifest / icon)
@@ -95,4 +110,5 @@ Using Android SDK (platform 34 / build-tools 34.0.0) and JDK 17:
 ## Data Source & Disclaimer
 
 - Data and images were scraped from the [Wizardry Variants Daphne Chinese Wiki](https://wizdaphne.huijiwiki.com) (Data namespace + main-namespace guide pages).
+- 3D models are from Sketchfab creator [fiststate](https://skfb.ly/pH7X7), licensed under CC BY 4.0 (see "Model Source & Attribution" above).
 - This is an unofficial fan-made offline tool, not affiliated with the game or the wiki. All game content, images and related materials belong to their respective rights holders; for study and personal use only.

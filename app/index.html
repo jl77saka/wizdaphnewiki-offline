@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>巫术达芙妮 · 离线图鉴</title>
   <meta name="theme-color" content="#1c1815">
-  <meta name="description" content="巫术达芙妮离线图鉴：角色评级、数据查看器、奖励计时器、攻略，支持离线使用">
+  <meta name="description" content="巫术达芙妮离线图鉴：角色评级、数据查看器、奖励计时器、攻略、3D 模型查看器，支持离线使用">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="more.css">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="guide_util.css">
+  <link rel="stylesheet" href="model_viewer.css">
 </head>
 <body>
   <header class="topbar">
@@ -27,6 +28,7 @@
       <button class="tab" data-view="wiki">数据查看器</button>
       <button class="tab" data-view="timer">奖励计时器</button>
       <button class="tab" data-view="guide">攻略</button>
+      <button class="tab" data-view="models">模型</button>
     </nav>
   </header>
 
@@ -71,16 +73,21 @@
 
   <main id="view-guide" class="view" hidden></main>
 
+  <main id="view-models" class="view" hidden></main>
+
   <div id="modal-root"></div>
 
   <script src="data.js"></script>
   <script src="data_default_ratings.js"></script>
   <script src="data_timer.js"></script>
   <script src="data_guide.js"></script>
+  <script src="data_models.js"></script>
   <script src="app.js"></script>
   <script src="app_v2.js"></script>
   <script src="app_timer.js"></script>
   <script src="guide.js"></script>
+  <script src="model_bundle.js"></script>
+  <script src="models.js"></script>
   <script>
     // 仅在 HTTPS 静态站点（GitHub Pages PWA）注册 Service Worker；本地 exe / 安卓 WebView 不注册
     if ("serviceWorker" in navigator && location.protocol === "https:" &&
