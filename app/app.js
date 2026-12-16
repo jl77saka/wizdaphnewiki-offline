@@ -50,11 +50,16 @@
   const imgPortrait = c => "img/portrait/" + c.id + ".png";
 
   /* ---------- persistence ---------- */
+  // 只有 Windows 版本地服务器（127.0.0.1/localhost）才有 /api 接口；PWA/安卓/静态站使用 localStorage + 内置默认评级
+  const IS_LOCAL_SERVER = (location.protocol === "http:" || location.protocol === "https:") &&
+    (location.hostname === "127.0.0.1" || location.hostname === "localhost");
   async function loadRatings() {
-    try {
-      const r = await fetch("/api/ratings", { cache: "no-store" });
-      if (r.ok) { const j = await r.json(); if (j && typeof j === "object" && Object.keys(j).length > 0) return j; }
-    } catch (e) { /* file:// / Android fallback */ }
+    if (IS_LOCAL_SERVER) {
+      try {
+        const r = await fetch("/api/ratings", { cache: "no-store" });
+        if (r.ok) { const j = await r.json(); if (j && typeof j === "object" && Object.keys(j).length > 0) return j; }
+      } catch (e) { /* fallback */ }
+    }
     try {
       const local = JSON.parse(localStorage.getItem("wiz_ratings") || "{}");
       if (local && typeof local === "object" && Object.keys(local).length > 0) return local;
@@ -62,9 +67,11 @@
     return (window.DEFAULT_RATINGS && typeof window.DEFAULT_RATINGS === "object") ? window.DEFAULT_RATINGS : {};
   }
   async function saveRatings() {
-    try {
-      await fetch("/api/ratings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.ratings) });
-    } catch (e) { /* ignore */ }
+    if (IS_LOCAL_SERVER) {
+      try {
+        await fetch("/api/ratings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(state.ratings) });
+      } catch (e) { /* ignore */ }
+    }
     try { localStorage.setItem("wiz_ratings", JSON.stringify(state.ratings)); } catch (e) { /* ignore */ }
   }
 
@@ -818,8 +825,7 @@
 
   /* ---------- 连接保活：EventSource 长连接；页面关闭连接断开后服务器自动退出 ---------- */
   (function keepAlive() {
-    const offlineShell = (location.protocol === "file:") || location.hostname === "appassets.androidplatform.net";
-    if (offlineShell) return;
+    if (!IS_LOCAL_SERVER) return;
     if ("EventSource" in window) {
       let es = null;
       try { es = new EventSource("/api/events"); } catch (e) { es = null; }

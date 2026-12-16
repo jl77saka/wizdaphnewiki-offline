@@ -292,3 +292,24 @@ h1 { font-size: 22px; margin: 0 0 4px; color: var(--text-light); }
 .gallery-lightbox img { max-width: 94vw; max-height: 85vh; object-fit: contain; border-radius: 6px; border: 1px solid var(--card-border); background: #000; }
 .gallery-lightbox .gallery-caption { margin-top: 8px; color: var(--text-light); font-size: 14px; }
 .gallery-lightbox .gallery-close { position: absolute; right: 0; top: -34px; background: var(--bg-panel); color: var(--text); border: 1px solid var(--card-border); border-radius: 5px; padding: 3px 10px; cursor: pointer; font-size: 13px; }
+
+/* ---------- 手机竖屏适配 ---------- */
+@media (max-width: 760px) {
+  .topbar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .brand { flex: 1 0 100%; }
+  .brand-title { font-size: 16px; }
+  .brand-sub { display: none; }
+  .tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .tab { flex: 1 0 auto; white-space: nowrap; padding: 6px 10px; font-size: 13px; text-align: center; }
+  .view { padding: 10px; }
+  .rating-header { flex-direction: column; gap: 8px; }
+  .wiki-toolbar { flex-wrap: wrap; gap: 6px; }
+  .v2-tabbar { gap: 4px; }
+  .v2tab { padding: 5px 10px; font-size: 13px; }
+  .detail-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .tier-body { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
+  .char-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .guide-layout { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .gallery-item .gimg { height: 120px; }
+}

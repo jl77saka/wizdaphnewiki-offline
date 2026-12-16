@@ -12,8 +12,15 @@
 |---|---|---|
 | Windows | `wizapp.exe` | 双击运行，无需安装 Python；自动在默认浏览器打开 |
 | Android | `wizapp-android-v1.2.apk` | Android 7.0+（API 24），安装即可使用 |
+| iPhone / iPad（PWA） | [打开网页版](https://jl77saka.github.io/wizdaphne-offline/) | 无需越狱 / 签名：Safari 打开 → 分享 → **添加到主屏幕** |
 
 > 安卓版与 Windows 版功能一致。首次启动会稍慢（需要解包资源）。
+
+### iPhone / iPad 使用说明（PWA）
+1. 用 **Safari** 打开 <https://jl77saka.github.io/wizdaphne-offline/>；
+2. 点击底部「分享」→「添加到主屏幕」，桌面会出现「达芙妮图鉴」图标，点开即为全屏独立应用；
+3. 首次联网打开后核心页面会缓存到本地，之后可以离线使用；图片/数据页在首次查看后自动缓存；
+4. 评级、计时器、成就保存在该主屏幕应用的本地存储中（与 Safari 标签页相互独立，请始终从主屏幕图标打开）；如需备份计时器可用页面右上角「导出 / 导入」。
 
 ## 功能
 

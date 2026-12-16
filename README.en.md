@@ -12,8 +12,15 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphne-offline/releases/latest
 |---|---|---|
 | Windows | `wizapp.exe` | Double-click to run. Python is NOT required; opens in your default browser |
 | Android | `wizapp-android-v1.2.apk` | Android 7.0+ (API 24); install and run |
+| iPhone / iPad (PWA) | [Open web app](https://jl77saka.github.io/wizdaphne-offline/) | No jailbreak / signing needed: open in Safari → Share → **Add to Home Screen** |
 
 > The Android version has the same features as the Windows version. The first launch may take a few seconds while resources are unpacked.
+
+### iPhone / iPad (PWA) instructions
+1. Open <https://jl77saka.github.io/wizdaphne-offline/> in **Safari**;
+2. Tap **Share → Add to Home Screen** — a "达芙妮图鉴" icon will appear and launch as a full-screen standalone app;
+3. The core shell is cached on first load and works offline; data pages/images are cached as you view them;
+4. Ratings, reward timer and achievements are stored in the Home Screen web app's local storage (separate from Safari tabs — always open from the Home Screen icon). Use Export / Import in the timer page to back up timer data.
 
 ## Features
 
