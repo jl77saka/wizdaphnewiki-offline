@@ -22,7 +22,7 @@ for d in (IMG_RAW, GUIDE_OUT, IMG_OUT):
 
 BASE_WIKI = "https://wizdaphne.huijiwiki.com"
 
-TITLES = json.load(open(r"C:\Users\36223\.myagents\projects\mino\workspace\allpages_main.json", encoding="utf-8"))
+TITLES = json.load(open(r"E:\Mino\workspace\allpages_main.json", encoding="utf-8"))
 SAFE = lambda t: re.sub(r'[\\/:*?"<>|]', "_", t).strip() or "page"
 
 def load_raw(t):

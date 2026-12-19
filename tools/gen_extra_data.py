@@ -180,7 +180,7 @@ def map_stats(d):
     return {k: (d or {}).get(v, 0) for v, k in STAT_KEY_MAP.items()}
 
 def parse_base_stat_lua():
-    p = r"C:\Users\36223\.myagents\projects\mino\workspace\module_Api_GetV2Equipment.lua"
+    p = r"E:\Mino\workspace\module_Api_GetV2Equipment.lua"
     t = open(p, encoding="utf-8").read()
     m = re.search(r"baseStat = \{(.*?)\n        \}\n    \}", t, re.S)
     body = m.group(1) if m else ""

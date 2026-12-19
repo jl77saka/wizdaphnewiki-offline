@@ -11,7 +11,7 @@ HTML_DIR = os.path.join(OUT, "html")
 os.makedirs(RAW_DIR, exist_ok=True)
 os.makedirs(HTML_DIR, exist_ok=True)
 
-TITLES = json.load(open(r"C:\Users\36223\.myagents\projects\mino\workspace\allpages_main.json", encoding="utf-8"))
+TITLES = json.load(open(r"E:\Mino\workspace\allpages_main.json", encoding="utf-8"))
 
 lock = threading.Lock()
 stats = {"ok": 0, "skip": 0, "fail": 0}

@@ -2,7 +2,7 @@
 import os, glob, json, struct
 from collections import Counter
 
-RAW = r"C:\Users\36223\.myagents\projects\mino\workspace\model_thumbs_raw"
+RAW = r"E:\Mino\workspace\model_thumbs_raw"
 APP = r"D:\wizapp\app"
 MODELS = os.path.join(APP, "models")
 THUMBS = os.path.join(APP, "model_thumbs")

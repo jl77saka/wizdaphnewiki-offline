@@ -4,7 +4,7 @@ import os, sys, json, time, threading, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from curl_cffi import requests
 
-LIST_FILE = r"C:\Users\36223\.myagents\projects\mino\workspace\allpages_data.txt"
+LIST_FILE = r"E:\Mino\workspace\allpages_data.txt"
 OUT = r"D:\wizapp\wikidata"
 BASE = "https://wizdaphne.huijiwiki.com/index.php?title=Data:{name}&action=raw"
 WORKERS = 12
