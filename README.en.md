@@ -58,7 +58,7 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/la
 
 ## About the 3D Model Viewer Page
 
-As of v1.4, the in-app **3D model viewer page has been removed**: the model files in `app/` (GLBs, thumbnails and viewer scripts) and the model source/attribution section of v1.3 were removed as well, reducing the installer from about 245 MB to about 50 MB.
+As of v1.4, the in-app **3D model viewer page has been removed**: the model files in `app/` (GLBs, thumbnails and viewer scripts) and the model source/attribution section of v1.3 were removed as well. The installers are correspondingly smaller: Windows `wizapp.exe` about 129 MB (was about 241 MB in v1.3), Android APK about 120 MB (was about 234 MB in v1.3).
 
 The 3D models in earlier versions were a series of works by Sketchfab creator **fiststate** (licensed under CC BY 4.0); those models are no longer included in any version of this project or app.
 
