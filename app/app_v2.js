@@ -322,19 +322,148 @@
     return idx;
   }
 
+  /* ----------------------------------------------------------------
+   *  技能详情（仿 wiki DataSearcherV2 SkillModal）
+   *  基本信息 / 描述 / 详细数值（重点项目 × 各等级）/ 等级效果（折叠）
+   * ---------------------------------------------------------------- */
+  const SK_STAT_NAME = {
+    1: "攻击力", 2: "魔力", 3: "神力", 4: "防御力", 5: "法术防御力", 6: "抵抗", 7: "会心", 8: "会心回避",
+    9: "探知", 10: "陷阱解除", 11: "陷阱回避", 12: "行动速度", 13: "回避", 14: "命中",
+    20: "力量", 21: "智慧", 22: "信仰心", 23: "生命力", 24: "敏捷", 25: "灵巧", 26: "运气", 27: "等级", 28: "当前HP", 29: "最大HP",
+  };
+  const SK_RANGE_NAME = { 0: "近距离", 1: "中距离", 10: "远距离", 99: "依武器" };
+  const SK_BUFF_TARGET = { 1: "HP", 2: "MP", 3: "SP", 4: "攻击力", 5: "防御力", 6: "魔力", 7: "法术防御力", 8: "神力", 9: "命中", 10: "回避", 11: "抵抗", 12: "会心", 14: "行动速度" };
+  const SK_ATTR = { 1: "火", 2: "水", 3: "风", 4: "土", 5: "光", 6: "暗" };
+  const SK_KIND_FOR_COND = { 1: "普通攻击", 2: "攻击技能", 3: "辅助技能", 4: "攻击魔法", 5: "回复魔法", 6: "强化魔法", 7: "妨碍魔法", 20: "设置陷阱", 90: "特殊" };
+  const SK_HEAL_KINDS = new Set([1000, 1010, 1060]);       // 「恢复量」类效果
+  const SK_PASSIVE_TIMINGS = new Set([1, 5]);              // 非战斗类发动时机（被动）
+  const SK_SPELL_KINDS = new Set([4, 5, 6, 7]);            // 咒文
+  const SK_JOB_NAMES = (DATA && DATA.enums && DATA.enums.job) || {};
+  const SK_ONCE_RE = /一度しか使用でき|一度だけ使用される|只能使用一次|仅能使用一次|只能使用1次|仅可使用一次/;
+  const SK_LABEL_SUF_RE = /@([a-z]{2})\s*$/i;
+
+  function skEnumOf(table, code) {
+    if (table == null || code == null) return null;
+    const v = table[String(code)];
+    if (v == null) return null;
+    return typeof v === "string" ? v : (v.name || v.name_jp || null);
+  }
+  function skEnumText(D, key, code) { return skEnumOf((D.enums || {})[key], code); }
+  function skSuffix(label) {
+    const m = String(label == null ? "" : label).match(SK_LABEL_SUF_RE);
+    return m ? m[1].toLowerCase() : null;
+  }
+  function skCleanLabel(label, idx) {
+    const t = String(label == null ? ("参数" + (idx + 1)) : label).replace(/%+$/, "").replace(SK_LABEL_SUF_RE, "").trim();
+    return t || ("参数" + (idx + 1));
+  }
+  function skEnumValue(D, suf, v) {
+    switch (suf) {
+      case "eq": return skEnumText(D, "equipment_type", v);
+      case "el": return skEnumText(D, "attribute", v);
+      case "bp": return SK_STAT_NAME[v] || null;
+      case "bt": return SK_BUFF_TARGET[v] || null;
+      case "ef": return ((D.effectKinds || {})[String(v)] || {}).name || null;
+      case "kk": return skEnumText(D, "skill_kind", v);
+      case "jb": return skEnumText(D, "job", v);
+      case "dt": return skEnumText(D, "damage_type", v);
+      case "tg": return skEnumText(D, "target", v);
+      case "rc": return skEnumText(D, "race", v);
+      case "sk": { const s = D.skillIndex && D.skillIndex[String(v)]; return s ? (s.name || null) : null; }
+      default: return null;
+    }
+  }
+  function skParamValue(D, rawLabel, v) {
+    const suf = skSuffix(rawLabel);
+    if (suf) {
+      const r = skEnumValue(D, suf, v);
+      if (r != null) return r;
+    }
+    const raw = String(rawLabel == null ? "" : rawLabel);
+    if (/%+$/.test(raw)) return v + "%";
+    return String(v);
+  }
+  // 单条子效果的字段列表 [{name, value, slot}]
+  function skEffectFields(D, e, skill) {
+    const out = [];
+    const tbl = ((D.effectKinds || {})[String(e.kind)] || {});
+    const labels = tbl.params || e.param_labels || [];
+    (e.params || []).forEach((v, i) => {
+      const rawLabel = labels[i];
+      const name = skCleanLabel(rawLabel, i);
+      let val;
+      const suf = skSuffix(rawLabel);
+      if (suf) {
+        val = skEnumValue(D, suf, v) || String(v);
+      } else if (e.kind === 6000 && i === 0) {
+        const names = (D.enums || {}).enemy_names || {};
+        const sm = (skill && skill.summons) || [];
+        if (sm.length) {
+          const uniq = [];
+          sm.forEach(t => { if (t && t.c != null) { const n = names[String(t.c)] || ("#" + t.c); if (!uniq.includes(n)) uniq.push(n); } });
+          val = uniq.length ? uniq.join(" / ") : String(v);
+        } else val = String(v);
+      } else {
+        val = skParamValue(D, rawLabel, v);
+      }
+      out.push({ name, value: val, slot: i });
+    });
+    if (e.strength && !(e.params || []).includes(e.strength)) out.push({ name: "强度", value: String(e.strength) });
+    if (e.turn) out.push({ name: "回合", value: Number(e.turn) >= 9999 ? "永久" : String(e.turn) });
+    // 参照能力值的回复量 / 效果量（calc_*）
+    const le = SK_HEAL_KINDS.has(e.kind || 0) ? "恢复量" : "效果量";
+    const statName = c => (c == null || c === 0) ? "" : (SK_STAT_NAME[c] || ("#" + c));
+    if (e.calc_reference_parameter_rate) {
+      const d = statName(e.calc_reference_parameter);
+      out.push({ name: d ? (le + " · " + d) : le, value: e.calc_reference_parameter_rate + "%" });
+    }
+    if (e.calc_reference_parameter_rate_2) {
+      const d = statName(e.calc_reference_parameter_2);
+      out.push({ name: d ? (le + "2 · " + d) : (le + "2"), value: e.calc_reference_parameter_rate_2 + "%" });
+    }
+    const hasCalc = !!(e.calc_reference_parameter_rate || e.calc_reference_parameter);
+    if (hasCalc && e.calc_valid_cap_parameter_value) out.push({ name: le + "阈值", value: String(e.calc_valid_cap_parameter_value) });
+    if (hasCalc && e.calc_valid_start_parameter_value) out.push({ name: le + "阈值起点", value: String(e.calc_valid_start_parameter_value) });
+    if (e.reference_resist) out.push({ name: "抵抗类型", value: String(e.reference_resist) });
+    if (e.target_race_ids && e.target_race_ids.length) {
+      out.push({ name: "目标种族", value: e.target_race_ids.map(r => skEnumText(D, "enemy_species", r) || skEnumText(D, "race", r) || ("#" + r)).join(" / ") });
+    }
+    return out;
+  }
+  function skEffectFrom(D, e) {
+    const nm = ((D.effectKinds || {})[String(e.kind)] || {}).name || e.kind_name || ("效果 #" + e.kind);
+    return (e.from === "attack_start" ? "攻击前 · " : "") + nm;
+  }
+  // 同名技能变体的来源标签
+  function skVariantOrigin(x) {
+    const s = x.sources || [];
+    if (s.includes("inherit")) return "继承版本";
+    if (s.includes("equipment")) return "装备";
+    if (s.includes("relic")) return "遗物";
+    if (s.includes("discipline")) return "克己";
+    if (s.includes("potential")) return "潜在";
+    if (s.includes("fate")) return "才能";
+    if (s.includes("bond")) return "缘";
+    if (s.includes("equip_set")) return "套装技能";
+    return "";
+  }
+
   function openSkillModal(id) {
     const D = window.SKILL_DATA;
     if (!D) return;
+    if (!D.skillIndex) {
+      D.skillIndex = {};
+      (D.skills || []).forEach(s => { if (!D.skillIndex[String(s.id)]) D.skillIndex[String(s.id)] = s; });
+    }
     const x = D.skills.find(v => v.id === id);
     if (!x) return;
+    const levels = x.levels || [];
     const eqt = (D.enums && D.enums.equipment_type) || {};
     const limits = (x.job_limited || []).map(jobName).join(" / ") || "—";
     const eqLimits = (x.equipment_limited || []).map(v => {
       const t = eqt[String(v)];
       return typeof t === "string" ? t : ((t && t.name) || ("#" + v));
     }).join(" / ") || "—";
-    const timings = [...new Set((x.levels || []).map(l => l.use_timing_name).filter(Boolean))].join(" / ") || "—";
-    const dmgTypes = [...new Set((x.levels || []).flatMap(l => (l.damage || []).map(d => d.damage_type_name)).filter(Boolean))].join(" / ") || "—";
     const chars = getCharSkillIndex()[String(x.id)] || [];
     const charHtml = chars.length ? chars.map(c => `<span class="v2-char-link v2-clickable" data-cid="${esc(c.cid)}">${esc(c.name)}</span>（${esc(c.kind)}）`).join("、") : "—";
     const learnHtml = (x.learn && x.learn.length)
@@ -342,47 +471,412 @@
       : ((x.jobs || []).map(jobName).join(" / ") || "—");
     const srcHtml = (x.sources || []).map(sourceLabel).join(" / ") || "—";
 
-    const levelHtml = (x.levels || []).map((lv, idx) => {
-      const meta = [];
-      if (lv.cost != null) meta.push("消耗 " + lv.cost + " " + (lv.cost_kind_name || ""));
-      if (lv.use_timing_name) meta.push(lv.use_timing_name);
-      if (lv.use_limit != null) meta.push("次数 " + lv.use_limit);
-      if (lv.hate != null) meta.push("仇恨 " + lv.hate);
-      const desc = lv.description || (idx === 0 ? x.description : "");
-      const eff = (lv.sub_effects || []).map(e => {
-        let t = "◆ " + esc(e.kind_name || ("效果 #" + e.kind));
-        if (e.params && e.params.length) {
-          t += "（" + e.params.map((v, i2) => esc((e.param_labels || [])[i2] || ("参数" + (i2 + 1))) + " " + v).join("，") + "）";
+    // ---- 同名技能（变体）下拉切换 ----
+    const sameName = (D.skills || []).filter(v => v.name === x.name).sort((a, b) => a.id - b.id);
+    const charIdx = getCharSkillIndex();
+    const variantLabel = v => {
+      let who = "";
+      const ch = (charIdx[String(v.id)] || []).find(c => c.kind === "固有");
+      if (ch) who = ch.name;
+      else if (v.learn && v.learn.length && SK_JOB_NAMES[v.learn[0].job] != null) who = jobName(v.learn[0].job);
+      else if ((v.jobs || []).length) who = jobName(v.jobs[0]);
+      if (!who) who = skVariantOrigin(v);
+      return who ? ("No." + v.id + " · " + who) : ("No." + v.id);
+    };
+    const variantBar = sameName.length > 1
+      ? `<div class="sk-variant-wrap"><span class="sk-variants-label">同名技能</span><select id="sk-variant-sel" class="sk-variant-sel">${sameName.map(v => `<option value="${v.id}"${v.id === x.id ? " selected" : ""}>${esc(variantLabel(v))}</option>`).join("")}</select></div>`
+      : "";
+
+    // ---- 多动作技能（actions）页签 ----
+    const actionsAll = [];
+    {
+      const seen = new Map();
+      levels.forEach(l => (l.actions || []).forEach(a => { if (!seen.has(a.id)) seen.set(a.id, a); }));
+      const arr = [...seen.values()];
+      const maxLen = Math.max(0, ...levels.map(l => (l.actions || []).length));
+      const multiLevels = levels.filter(l => (l.actions || []).length >= 2).length;
+      const allUnnamed = arr.length > 0 && arr.every(a => !((a.name || a.name_jp || "").trim()));
+      const ok = arr.length >= 2 && !(arr.length > maxLen || allUnnamed || (multiLevels > 0 && multiLevels < levels.length));
+      if (ok) actionsAll.push(...arr);
+    }
+    const state = { actionId: actionsAll.length >= 2 ? actionsAll[0].id : null };
+    function skillLevelsForAction(actionId) {
+      if (actionId == null) return levels;
+      return levels.map(l => {
+        const acts = l.actions || [];
+        if (!acts.length) return l;
+        const a = acts.find(v => v.id === actionId);
+        return Object.assign({}, l, {
+          damage: (a && a.damage) || [],
+          sub_effects: (a && a.sub_effects) || [],
+        });
+      });
+    }
+
+    // ---- 详细数值：构建行 ----
+    function buildDetailRows(levels2) {
+      const rows = [];
+      const push = p => { if (p) rows.push(p); };
+      const perLevel = (label, fn) => {
+        const vals = levels2.map(l => { const v = fn(l); return (v == null || v === "") ? "" : String(v); });
+        if (!vals.some(v => v !== "")) return null;
+        return { label, values: vals };
+      };
+      const perDamage = (label, fn) => perLevel(label, l => (l.damage || []).map(fn).filter(v => v !== "" && v != null).join(" / "));
+      const first = levels2[0] || {};
+      const costUnit = first.cost_kind_name || "SP";
+      push(perLevel("消耗 " + costUnit, l => l.cost == null ? "" : l.cost));
+      const useLim = perLevel("使用次数", l => l.use_limit ? l.use_limit : "");
+      push(useLim || (SK_ONCE_RE.test(x.description || "") ? { label: "使用次数", values: levels2.map(() => "1") } : null));
+      push(perLevel("仇恨", l => l.hate ? l.hate : ""));
+      push(perLevel("使用条件", l => (l.skill_condition_ids || []).length ? l.skill_condition_ids.map(c => "#" + c).join(" / ") : ""));
+      push(perDamage("固定伤害", d => d.fixed_damage ? d.fixed_damage : ""));
+
+      // 威力主属性：所有等级都只参照同一属性时，行名带上属性（如「威力 · 攻击力」）
+      const refSet = new Set(), refSet2 = new Set();
+      levels2.forEach(l => (l.damage || []).forEach(d => {
+        if (d.reference_parameter) refSet.add(d.reference_parameter);
+        if (d.reference_parameter_2) refSet2.add(d.reference_parameter_2);
+      }));
+      let refHtml = "", Ue = "威力";
+      if (refSet.size === 1) {
+        const a = [...refSet][0];
+        const aName = SK_STAT_NAME[a];
+        if (aName) {
+          const r2 = [...refSet2].map(v => SK_STAT_NAME[v]).filter(Boolean);
+          refHtml = r2.length === 1 ? (aName + "＋" + r2[0]) : aName;
+          Ue = "威力 · " + refHtml;
         }
-        if (e.strength != null) t += " · 强度 " + esc(e.strength);
-        if (e.turn != null) t += " · " + esc(e.turn) + " 回合";
-        if (e.target_text) t += " · 目标：" + esc(e.target_text);
-        return '<div class="eff">' + t + "</div>";
-      }).join("");
-      const dm = lv.damage || [];
-      let dmgHtml = "";
-      if (dm.length) {
-        dmgHtml = '<table class="v2-dmg-table"><thead><tr><th>伤害类型</th><th>威力</th><th>双手威力</th><th>伤害倍率</th><th>固定伤害</th><th>命中修正</th><th>会心修正</th><th>次数</th><th>参照属性</th><th>目标</th></tr></thead><tbody>' +
-          dm.map(d => "<tr>" +
-            "<td>" + esc(d.damage_type_name || "—") + "</td>" +
-            "<td>" + (d.attack_rate != null ? esc(d.attack_rate) + "%" : "—") + "</td>" +
-            "<td>" + (d.attack_rate_both_hands != null ? esc(d.attack_rate_both_hands) + "%" : "—") + "</td>" +
-            "<td>" + (d.add_damage_rate != null ? esc(d.add_damage_rate) + "%" : "—") + "</td>" +
-            "<td>" + (d.fixed_damage != null ? esc(d.fixed_damage) : "—") + "</td>" +
-            "<td>" + (d.hit_rate != null ? esc(d.hit_rate) : "—") + "</td>" +
-            "<td>" + (d.add_critical_rate != null ? esc(d.add_critical_rate) : "—") + "</td>" +
-            "<td>" + (d.damage_count != null ? esc(d.damage_count) : "—") + "</td>" +
-            "<td>" + esc(d.reference_parameter_name || "—") + "</td>" +
-            "<td>" + esc(d.target_text || "—") + "</td>" +
-            "</tr>").join("") + "</tbody></table>";
       }
-      return `<div class="v2-skill-block">
-        <div class="lv-title">Lv ${esc(lv.level != null ? lv.level : idx + 1)}${meta.length ? " · " + esc(meta.join(" · ")) : ""}</div>
-        ${desc ? '<div class="desc">' + esc(desc) + "</div>" : ""}
-        ${eff}
-        ${dmgHtml}
-      </div>`;
-    }).join("") || '<div class="v2-rel">无等级数据</div>';
+      const atkRow = perDamage(Ue, d => d.attack_rate == null ? "" : (d.attack_rate + "%"));
+      if (atkRow && refHtml) { atkRow.group = "威力"; atkRow.name = refHtml; }
+      push(atkRow);
+      push(perDamage("阈值", d => d.valid_cap_parameter_value ? d.valid_cap_parameter_value : ""));
+      push(perDamage("双手威力", d => d.attack_rate_both_hands ? d.attack_rate_both_hands + "%" : ""));
+      push(perDamage("双手阈值", d => d.valid_cap_parameter_value_both_hands ? d.valid_cap_parameter_value_both_hands : ""));
+      push(perDamage("下限阈值", d => d.valid_start_parameter_value ? d.valid_start_parameter_value : ""));
+      push(perDamage("命中修正", d => d.hit_rate == null ? "" : d.hit_rate));
+      push(perDamage("会心修正", d => d.add_critical_rate ? String(d.add_critical_rate) : ""));
+      push(perDamage("伤害倍率修正", d => (d.add_damage_rate && d.add_damage_rate !== 100) ? (d.add_damage_rate + "%") : ""));
+
+      const isSpell = SK_SPELL_KINDS.has(x.kind || 0);
+      const hideRange = !isSpell && (!!x.passive || SK_PASSIVE_TIMINGS.has(first.use_timing || 0));
+      if (!hideRange) {
+        const p = perLevel("射程", l => l.range_type == null ? "" : (SK_RANGE_NAME[l.range_type] || ("#" + l.range_type)));
+        if (p && p.values.every(v => v === "依武器")) p.dim = true;
+        push(p);
+      }
+      const dc = perDamage("攻击次数", d => d.damage_count ? (d.damage_count === 99 ? "依武器" : "×" + d.damage_count) : "");
+      if (dc && dc.values.every(v => v === "依武器")) dc.dim = true;
+      push(dc);
+      push(perDamage("仅一次", d => d.only_once ? "是" : ""));
+
+      // ---- 子效果分组（按显示名，如「攻击前 · 」前缀会并入组名）----
+      const groups = new Map();
+      levels2.forEach(l => (l.sub_effects || []).forEach(e => {
+        const key = skEffectFrom(D, e);
+        if (!groups.has(key)) groups.set(key, e.kind || 0);
+      }));
+      const groupKeys = [...groups.entries()].sort((a, b) => (a[1] - b[1]) || a[0].localeCompare(b[0]));
+      const handledKinds = new Set(groups.values());
+      const combo = [];
+
+      // 嵌套子效果（child / extension / param_refs 带 kind / step_replace）→ 扁平列表
+      function nestedOf(e) {
+        const out = [];
+        const walk = (list, depth, prefix) => {
+          const cnt = new Map();
+          list.forEach(f => { const q = skEffectFrom(D, f); cnt.set(q, (cnt.get(q) || 0) + 1); });
+          const seq = new Map();
+          list.forEach(f => {
+            const g = skEffectFrom(D, f);
+            let label = g;
+            if ((cnt.get(g) || 1) > 1) { const n = (seq.get(g) || 0) + 1; seq.set(g, n); label = g + " " + n; }
+            const path = prefix ? (prefix + " › " + label) : label;
+            out.push({ depth, path, kind: f.kind, label, fields: skEffectFields(D, f, x) });
+            walk(f.children || [], depth + 1, path);
+          });
+        };
+        walk([...(e.child_sub_effects || []), ...(e.extension_effects || [])], 1, "");
+        Object.entries(e.param_refs || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([pi, pr]) => {
+          if (pr.kind == null && !((pr.children || []).length)) return;
+          const u = Number(pi);
+          const pl = skCleanLabel((e.param_labels || [])[u - 1], u - 1);
+          const tmp = [];
+          walk([pr], 1, "");
+          tmp.forEach(f => out.push(Object.assign({}, f, { label: pl + " · " + f.label, path: "P:" + u + ":" + f.path, pl })));
+        });
+        (e.step_replace || []).forEach(sr => {
+          const tmp = [];
+          walk(sr.effects || [], 1, "");
+          tmp.forEach(f => out.push(Object.assign({}, f, { label: "Step " + sr.step + " · " + f.label, path: "S:" + sr.step + ":" + f.path, dedupe: false })));
+        });
+        return out;
+      }
+
+      groupKeys.forEach(([gk, kindCode]) => {
+        const of = l => (l.sub_effects || []).filter(e => skEffectFrom(D, e) === gk);
+        const items = [];
+        const add = (order, row) => items.push({ order, row });
+
+        // 1) 效果名（无参数无字段时）→ 勾选行
+        if (!levels2.some(l => of(l).some(e => skEffectFields(D, e, x).length > 0))) {
+          if (levels2.some(l => of(l).some(e => (e.params || []).some(Boolean)))) {
+            add(-1, { label: gk, values: levels2.map(l => of(l).length ? "✓" : ""), group: gk, kind: kindCode, always: true });
+            items.sort((a, b) => a.order - b.order);
+            items.forEach(it => combo.push(it.row));
+          } else if (!/空データ/.test(gk)) {
+            add(-1, { label: gk, values: levels2.map(l => of(l).length ? "✓" : ""), group: gk, kind: kindCode, always: true });
+            items.sort((a, b) => a.order - b.order);
+            items.forEach(it => combo.push(it.row));
+          }
+          return;
+        }
+
+        // 2) param_refs 中只有 params 的扩展参数
+        const extMap = new Map();
+        levels2.forEach((l, li) => of(l).forEach(e => {
+          Object.entries(e.param_refs || {}).forEach(([pi, pr]) => {
+            if (pr.kind != null || (pr.children && pr.children.length) || !(pr.params && pr.params.length)) return;
+            const K = Number(pi);
+            if (!extMap.has(K)) extMap.set(K, new Map());
+            pr.params.forEach((pv, qi) => {
+              const nm = "扩展参数" + (qi + 1);
+              const arr = extMap.get(K).get(nm) || levels2.map(() => "");
+              arr[li] = String(pv);
+              extMap.get(K).set(nm, arr);
+            });
+          });
+        }));
+        const slotLabel = b => {
+          for (const l of levels2) for (const e of of(l)) { const t = (e.param_labels || [])[b - 1]; if (t) return skCleanLabel(t, b - 1); }
+          return "参数" + b;
+        };
+        for (const [K, mp] of [...extMap].sort((a, b) => a[0] - b[0])) {
+          const kn = slotLabel(K);
+          for (const [nm, vals] of mp) add((K - 1) * 10 + 5, { label: gk + " · " + kn + " · " + nm, values: vals, group: gk, name: kn + " · " + nm, kind: kindCode });
+        }
+
+        // 3) 各字段（参数 / 强度 / 回合 / 回复量 等），按出现顺序
+        const names = [];
+        const slotMap = new Map();
+        levels2.forEach(l => of(l).forEach(e => skEffectFields(D, e, x).forEach(f => {
+          if (!names.includes(f.name)) { names.push(f.name); if (f.slot != null) slotMap.set(f.name, f.slot); }
+        })));
+        names.forEach((nm, idx) => {
+          const vals = levels2.map(l => of(l).map(e => { const f = skEffectFields(D, e, x).find(q => q.name === nm); return f ? f.value : null; }).filter(q => q != null && q !== "").join(" / "));
+          if (!vals.some(v => v !== "")) return;
+          const E = slotMap.get(nm);
+          add(E != null ? E * 10 : 1000 + idx, { label: gk + " · " + nm, values: vals, group: gk, name: nm, kind: kindCode });
+        });
+
+        // 4) 施加率 / 阈值（reference_parameter_rate 系列）
+        if (levels2.some(l => of(l).some(e => e.reference_parameter_rate))) {
+          const refStat = levels2.map(l => { const e = of(l).find(v => v.reference_parameter_rate); return e ? SK_STAT_NAME[e.reference_parameter] : null; }).find(Boolean);
+          const addRate = (nm, fn) => {
+            const vals = levels2.map(l => of(l).map(fn).filter(Boolean).join(" / "));
+            if (vals.some(v => v !== "")) add(2000 + items.length, { label: gk + " · " + nm, values: vals, group: gk, name: nm, kind: kindCode });
+          };
+          addRate(refStat ? ("施加率（" + refStat + "）") : "施加率", e => e.reference_parameter_rate ? (e.reference_parameter_rate + "%") : "");
+          addRate("施加率阈值", e => e.abnormal_valid_cap_parameter_value ? e.abnormal_valid_cap_parameter_value : "");
+          addRate("施加率下限阈值", e => e.abnormal_valid_start_parameter_value ? e.abnormal_valid_start_parameter_value : "");
+        }
+
+        // 5) 嵌套子效果（跨等级按路径合并）
+        const merged = new Map();
+        levels2.forEach((l, li) => of(l).forEach(e => nestedOf(e).forEach(f => {
+          if (f.dedupe !== false && f.kind != null && handledKinds.has(f.kind)) return;
+          if (!merged.has(f.path)) merged.set(f.path, Object.assign({}, f, { occ: levels2.map(() => []) }));
+          merged.get(f.path).occ[li].push(f);
+        })));
+        for (const b of merged.values()) {
+          const slot = b.pl != null ? Number(b.pl) : null;
+          const order = (b.pl != null && !/^S:/.test(b.path)) ? (slot * 10 + 6) : (3000 + items.length);
+          const fieldNames = [];
+          b.fields.forEach(fd => { if (!fieldNames.includes(fd.name)) fieldNames.push(fd.name); });
+          if (!fieldNames.length) {
+            add(order, { label: b.label, values: levels2.map((_, li) => b.occ[li].length ? "✓" : ""), group: b.label, kind: b.kind, depth: b.depth, always: true });
+            continue;
+          }
+          for (const fname of fieldNames) {
+            const vals = levels2.map((_, li) => b.occ[li].map(it => { const ff = it.fields.find(q => q.name === fname); return ff ? ff.value : null; }).filter(q => q != null && q !== "").join(" / "));
+            if (!vals.some(v => v !== "")) continue;
+            add(order, { label: b.label + " · " + fname, values: vals, group: b.label, name: fname, kind: b.kind, depth: b.depth });
+          }
+        }
+
+        items.sort((a, b) => a.order - b.order);
+        items.forEach(it => combo.push(it.row));
+      });
+
+      // 双手威力 / 双手阈值 与单手完全相同时省略
+      const dropIfSame = (a, b) => {
+        const A = rows.find(r => r.label === a);
+        const B = rows.find(r => r.label === b);
+        if (A && B && A.values.join("|") === B.values.join("|")) rows.splice(rows.indexOf(A), 1);
+      };
+      dropIfSame("双手威力", Ue);
+      dropIfSame("双手阈值", "阈值");
+      return rows.concat(combo);
+    }
+
+    function detailTableHtml(rows2, lvCount) {
+      const vis = rows2.filter(r => r.always || r.values.some(v => v !== ""));
+      if (!vis.length) return "";
+      const colSpan = lvCount + 1;
+      let h = `<table class="sk-detail-table"><tbody>`;
+      h += `<tr><th class="sk-dt-title" colspan="${colSpan}">详细数值</th></tr>`;
+      h += `<tr><th class="sk-dt-item">项目</th>${levels.map(l => `<th>Lv${esc(l.level)}</th>`).join("")}</tr>`;
+      vis.forEach(r => {
+        const constant = new Set(r.values).size === 1;
+        const dimCls = r.dim ? " sk-dim" : "";
+        const indStyle = r.depth ? ` style="padding-left:${(0.5 + r.depth * 0.9).toFixed(2)}rem"` : "";
+        const nameCell = r.group
+          ? `${r.kind != null ? `<span class="sk-kind-badge">${esc(r.kind)}</span>` : ""}<span class="sk-gname">${esc(r.group)}</span>${r.name ? `<span class="sk-sepdot">·</span><span class="sk-subname">${esc(r.name)}</span>` : ""}`
+          : esc(r.label);
+        if (constant) {
+          const v = r.values[0];
+          h += `<tr><td class="sk-dt-item${dimCls}"${indStyle}>${nameCell}</td><td class="sk-dt-const${dimCls}" colspan="${lvCount}">${v === "" ? '<span class="sk-dt-dash">—</span>' : esc(v)}</td></tr>`;
+        } else {
+          h += `<tr><td class="sk-dt-item"${indStyle}>${nameCell}</td>${r.values.map(v => `<td class="${dimCls.trim()}">${v === "" ? '<span class="sk-dt-dash">—</span>' : esc(v)}</td>`).join("")}</tr>`;
+        }
+      });
+      h += "</tbody></table>";
+      return h;
+    }
+
+    // ---- 逐级效果（折叠）----
+    function levelEffectsHtml(lv2) {
+      return lv2.map((lv, idx) => {
+        const meta = [];
+        if (lv.cost != null) meta.push("消耗 " + lv.cost + " " + (lv.cost_kind_name || ""));
+        if (lv.use_timing_name) meta.push(lv.use_timing_name);
+        if (lv.use_limit != null) meta.push("次数 " + lv.use_limit);
+        if (lv.hate != null) meta.push("仇恨 " + lv.hate);
+        const desc = lv.description || (idx === 0 ? x.description : "");
+        const eff = (lv.sub_effects || []).map(e => {
+          let t = "◆ " + esc(e.kind_name || ("效果 #" + e.kind));
+          if (e.params && e.params.length) {
+            t += "（" + e.params.map((v, i2) => esc((e.param_labels || [])[i2] || ("参数" + (i2 + 1))) + " " + v).join("，") + "）";
+          }
+          if (e.strength != null) t += " · 强度 " + esc(e.strength);
+          if (e.turn != null) t += " · " + (e.turn >= 9999 ? "永久" : esc(e.turn) + " 回合");
+          if (e.target_text) t += " · 目标：" + esc(e.target_text);
+          return '<div class="eff">' + t + "</div>";
+        }).join("");
+        const dm = lv.damage || [];
+        let dmgHtml = "";
+        if (dm.length) {
+          dmgHtml = '<table class="v2-dmg-table"><thead><tr><th>伤害类型</th><th>威力</th><th>双手威力</th><th>伤害倍率</th><th>固定伤害</th><th>命中修正</th><th>会心修正</th><th>次数</th><th>参照属性</th><th>目标</th></tr></thead><tbody>' +
+            dm.map(d => "<tr>" +
+              "<td>" + esc(d.damage_type_name || "—") + "</td>" +
+              "<td>" + (d.attack_rate != null ? esc(d.attack_rate) + "%" : "—") + "</td>" +
+              "<td>" + (d.attack_rate_both_hands != null ? esc(d.attack_rate_both_hands) + "%" : "—") + "</td>" +
+              "<td>" + (d.add_damage_rate != null ? esc(d.add_damage_rate) + "%" : "—") + "</td>" +
+              "<td>" + (d.fixed_damage != null ? esc(d.fixed_damage) : "—") + "</td>" +
+              "<td>" + (d.hit_rate != null ? esc(d.hit_rate) : "—") + "</td>" +
+              "<td>" + (d.add_critical_rate != null ? esc(d.add_critical_rate) : "—") + "</td>" +
+              "<td>" + (d.damage_count != null ? esc(d.damage_count) : "—") + "</td>" +
+              "<td>" + esc(d.reference_parameter_name || "—") + "</td>" +
+              "<td>" + esc(d.target_text || "—") + "</td>" +
+              "</tr>").join("") + "</tbody></table>";
+        }
+        return `<div class="v2-skill-block">
+          <div class="lv-title">Lv ${esc(lv.level != null ? lv.level : idx + 1)}${meta.length ? " · " + esc(meta.join(" · ")) : ""}</div>
+          ${desc ? '<div class="desc">' + esc(desc) + "</div>" : ""}
+          ${eff}
+          ${dmgHtml}
+        </div>`;
+      }).join("") || '<div class="v2-rel">无等级数据</div>';
+    }
+
+    // ---- 基本信息 ----
+    const lv0 = skillLevelsForAction(state.actionId)[0] || {};
+    const dmg0 = lv0.damage || [];
+    const targets = [...new Set([...dmg0.map(d => d.target_text), ...((lv0.sub_effects || []).map(e => e.target_text))].filter(t => t && t !== "#N/A"))];
+    const isPassiveSkill = !!x.passive || SK_PASSIVE_TIMINGS.has(lv0.use_timing || 0);
+    const typeTags = [SK_SPELL_KINDS.has(x.kind || 0) ? "咒文" : (isPassiveSkill ? "被动" : "主动"), x.kind_name || ("#" + x.kind)];
+    const timingTexts = [];
+    levels.forEach(l => (l.activate_timing || []).forEach(r => {
+      const parts = [];
+      (r.conditions || []).forEach(g => {
+        const p0 = (g.params || [])[0];
+        if (g.kind === 470) {
+          const q = (g.params || []).map(k => SK_KIND_FOR_COND[k] || ("技能种类 " + k));
+          if (q.length) parts.push(q.join(" / ") + "时");
+        } else if (g.kind === 440) {
+          if (p0 != null) parts.push("概率 " + p0 + "%");
+        } else if (g.kind_name) {
+          parts.push((g.params || []).length ? (g.kind_name + " " + g.params.join(" ")) : g.kind_name);
+        }
+      });
+      const f = parts.join(" · ");
+      if (f && !timingTexts.includes(f)) timingTexts.push(f);
+    }));
+    const useTimings = [...new Set(levels.map(l => l.use_timing_name).filter(Boolean))];
+    const dmgTypes = [...new Set(levels.flatMap(l => (l.damage || []).map(d => {
+      const attrs = (d.aptitude_ids || []).map(a => SK_ATTR[a]).filter(Boolean).join("");
+      const dt = d.damage_type_name || (d.damage_type != null ? ("#" + d.damage_type) : "");
+      return attrs ? (dt + " · " + attrs) : dt;
+    }).filter(Boolean)))];
+    const basic = [];
+    basic.push(["类型", `<span class="sk-tagrow">${typeTags.map(t => `<span class="sk-tag">${esc(t)}</span>`).join("")}</span>`, true]);
+    basic.push(["最大等级", esc(x.max_level != null ? x.max_level : "—"), false]);
+    if (timingTexts.length) basic.push(["发动时机", esc(timingTexts.join(" / ")), false]);
+    if (targets.length) basic.push(["技能目标", esc(targets.join(" / ")), false]);
+    if (dmgTypes.length) basic.push(["伤害种类", esc(dmgTypes.join(" / ")), false]);
+    if ((x.summons || []).length) {
+      const en = (D.enums || {}).enemy_names || {};
+      const smap = new Map();
+      x.summons.forEach(sm => {
+        if (!sm || sm.c == null) return;
+        const key = sm.c + "-" + (sm.v == null ? "" : sm.v) + "-" + (sm.lv || 0);
+        const cur = smap.get(key);
+        if (cur) cur.count += (sm.n || 1);
+        else smap.set(key, { c: sm.c, name: en[String(sm.c)] || ("#" + sm.c), level: sm.lv || 0, count: sm.n || 1 });
+      });
+      if (smap.size) {
+        basic.push(["召唤", esc([...smap.values()].map(v => v.name + " ×" + v.count).join("、")), false]);
+      }
+    }
+    if ((x.job_limited || []).length) basic.push(["职业限制", esc(limits), false]);
+    if ((x.equipment_limited || []).length) basic.push(["武器限制", esc(eqLimits), false]);
+    basic.push(["来源", esc(srcHtml), false]);
+    basic.push(["职业", learnHtml, false]);
+    basic.push(["角色", charHtml, false]);
+    let basicHtml = "";
+    for (let i = 0; i < basic.length; i++) {
+      const a = basic[i], b = basic[i + 1];
+      if (b && !a[2] && !b[2]) {
+        basicHtml += `<tr><th>${esc(a[0])}</th><td>${a[1]}</td><th>${esc(b[0])}</th><td>${b[1]}</td></tr>`;
+        i++;
+      } else {
+        basicHtml += `<tr><th>${esc(a[0])}</th><td colspan="3">${a[1]}</td></tr>`;
+      }
+    }
+
+    const lvDesc = [];
+    {
+      let prev = x.description || "";
+      levels.forEach(l => {
+        const t = l.description;
+        if (t && t !== prev) { prev = t; lvDesc.push({ level: l.level, text: t }); }
+      });
+    }
+    const descHtml = `<div class="sk-desc-main">${esc(x.description || "—")}</div>${x.detail_description ? `<div class="sk-desc-sub">${esc(x.detail_description)}</div>` : ""}${lvDesc.map(d => `<div class="sk-desc-sub"><span class="sk-desc-lv">${esc(d.level)}级以上：</span>${esc(d.text)}</div>`).join("")}`;
+    const actionTabs = actionsAll.length >= 2
+      ? `<div class="sk-action-tabs">${actionsAll.map((a, i) => `<button class="sk-atab${i === 0 ? " active" : ""}" data-aid="${esc(a.id)}">${esc(a.name || a.name_jp || ("技能 " + (i + 1)))}</button>`).join("")}</div>`
+      : "";
+
+    function renderDetail() {
+      const lv2 = skillLevelsForAction(state.actionId);
+      const rows2 = buildDetailRows(lv2);
+      const tbl = detailTableHtml(rows2, lv2.length);
+      const wrap = document.getElementById("sk-detail-wrap");
+      if (wrap) wrap.innerHTML = tbl || '<div class="v2-rel">无详细数值</div>';
+      const lvWrap = document.getElementById("sk-level-wrap");
+      if (lvWrap) lvWrap.innerHTML = levelEffectsHtml(lv2);
+    }
 
     openV2Modal(`<div class="v2-modal-head">
         <div>
@@ -391,40 +885,42 @@
         </div>
         <button class="v2-modal-close">关闭</button>
       </div>
+      ${variantBar}
       <div class="v2-modal-body">
         <div class="detail-section">
           <h2>基本信息</h2>
-          <table class="v2-kv">
-            <tr><th>类型</th><td>${esc(x.kind_name || "—")}</td></tr>
-            <tr><th>最大等级</th><td>${esc(x.max_level != null ? x.max_level : "—")}</td></tr>
-            <tr><th>发动时机</th><td>${esc(timings)}</td></tr>
-            <tr><th>伤害种类</th><td>${esc(dmgTypes)}</td></tr>
-            <tr><th>技能形态</th><td>${x.passive ? "被动" : "主动"}</td></tr>
-            <tr><th>职业限制</th><td>${esc(limits)}</td></tr>
-            <tr><th>武器限制</th><td>${esc(eqLimits)}</td></tr>
-            <tr><th>来源</th><td>${esc(srcHtml)}</td></tr>
-            <tr><th>职业</th><td>${learnHtml}</td></tr>
-            <tr><th>角色</th><td>${charHtml}</td></tr>
-          </table>
+          <table class="v2-kv sk-basic"><tbody>${basicHtml}</tbody></table>
         </div>
         <div class="detail-section">
           <h2>描述</h2>
-          <div class="v2-skill-block">
-            <div class="desc">${esc(x.description || "—")}</div>
-            ${x.detail_description ? '<div class="eff">' + esc(x.detail_description) + "</div>" : ""}
-          </div>
+          <div class="v2-skill-block">${descHtml}</div>
         </div>
         <div class="detail-section">
-          <h2>等级效果（${(x.levels || []).length}）</h2>
-          ${levelHtml}
+          <h2>详细数值（${levels.length} 级）</h2>
+          ${actionTabs}
+          <div class="sk-detail-wrap" id="sk-detail-wrap"></div>
+        </div>
+        <div class="detail-section">
+          <h2>等级效果（${levels.length}）</h2>
+          <details class="v2-details"><summary>展开 / 收起逐级效果</summary><div id="sk-level-wrap"></div></details>
         </div>
       </div>`);
+    renderDetail();
     const smodal = document.getElementById("v2-modal-overlay");
-    if (smodal) smodal.querySelectorAll(".v2-char-link").forEach(el => el.addEventListener("click", () => {
-      const cid = Number(el.dataset.cid);
-      closeV2Modal();
-      if (window.__appGotoDetail) window.__appGotoDetail(cid);
-    }));
+    if (smodal) {
+      smodal.querySelectorAll(".v2-char-link").forEach(el => el.addEventListener("click", () => {
+        const cid = Number(el.dataset.cid);
+        closeV2Modal();
+        if (window.__appGotoDetail) window.__appGotoDetail(cid);
+      }));
+      const vsel = smodal.querySelector("#sk-variant-sel");
+      if (vsel) vsel.addEventListener("change", () => openSkillModal(Number(vsel.value)));
+      smodal.querySelectorAll(".sk-atab").forEach(el => el.addEventListener("click", () => {
+        state.actionId = Number(el.dataset.aid);
+        smodal.querySelectorAll(".sk-atab").forEach(b => b.classList.toggle("active", b === el));
+        renderDetail();
+      }));
+    }
   }
 
   /* ================================================================

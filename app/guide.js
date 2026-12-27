@@ -196,7 +196,7 @@
       return;
     }
     if (nav === "rating") {
-      if (setView) setView("rating");
+      if (window.__appOpenRating) window.__appOpenRating();
       return;
     }
     if (nav.startsWith("wiki:")) {

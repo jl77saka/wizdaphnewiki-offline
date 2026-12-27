@@ -100,3 +100,41 @@ details.v2-details summary { cursor: pointer; color: var(--text-light); font-siz
 .v2-table span.block { display: block; }
 .c-purple { color: #c084fc; }
 .c-white { color: #f3f4f6; }
+
+/* ---------- 技能详情：仿 wiki DataSearcherV2 SkillModal ---------- */
+.sk-variant-wrap { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--card-border); }
+.sk-variants-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.sk-variant-sel { flex: 1; max-width: 420px; background: var(--bg-panel); border: 1px solid var(--card-border); color: var(--text); border-radius: 6px; padding: 5px 8px; font-size: 13px; cursor: pointer; }
+.sk-variant-sel:focus { outline: none; border-color: var(--accent); }
+.sk-basic th { width: auto; min-width: 84px; text-align: left; }
+.sk-basic td { width: auto; }
+.sk-tagrow { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sk-tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 4px; border: 1px solid var(--card-border); color: var(--text); background: var(--card); }
+.sk-desc-main { font-size: 13px; color: var(--text); white-space: pre-wrap; line-height: 1.7; }
+.sk-desc-sub { font-size: 12.5px; color: var(--text-muted); white-space: pre-wrap; line-height: 1.7; margin-top: 6px; }
+.sk-action-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sk-atab { background: var(--bg-panel); color: var(--text-muted); border: 1px solid var(--card-border); padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.sk-atab:hover { color: var(--text-light); background: var(--hover); }
+.sk-atab.active { color: #fff; background: #5d0ec0; border-color: #7a3dd6; }
+.sk-detail-wrap { overflow-x: auto; }
+.sk-detail-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.sk-detail-table th, .sk-detail-table td { border: 1px solid var(--card-border); padding: 4px 8px; text-align: center; white-space: nowrap; }
+.sk-detail-table th { color: var(--text-muted); font-weight: 500; background: var(--bg-panel); }
+.sk-detail-table .sk-dt-title { color: var(--text-light); font-weight: 600; font-size: 13px; background: var(--card); }
+.sk-detail-table .sk-dt-item { text-align: left; white-space: normal; min-width: 180px; color: var(--text); }
+.sk-detail-table .sk-dt-const { color: var(--text-light); }
+.sk-detail-table .sk-dim { opacity: .6; }
+.sk-detail-table .sk-dt-dash { color: var(--text-muted); opacity: .7; }
+.sk-kind-badge { display: inline-block; font-size: 10.5px; line-height: 1.4; padding: 0 5px; border-radius: 3px; border: 1px solid #8a6a2a; color: #f0b429; background: rgba(240, 180, 41, .08); margin-right: 5px; vertical-align: 1px; font-variant-numeric: tabular-nums; }
+.sk-detail-table .sk-gname { color: var(--text); }
+.sk-detail-table .sk-subname { color: var(--text-muted); }
+.sk-detail-table .sk-sepdot { margin: 0 4px; color: var(--text-muted); opacity: .6; }
+
+@media (max-width: 640px) {
+  .sk-detail-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .sk-detail-table { min-width: 480px; font-size: 11.5px; }
+  .sk-detail-table th, .sk-detail-table td { padding: 3px 5px; }
+  .sk-detail-table .sk-dt-item { min-width: 150px; max-width: 150px; white-space: normal; word-break: break-word; }
+  .sk-variant-wrap { padding: 6px 12px; }
+  .sk-variant-sel { max-width: none; }
+}

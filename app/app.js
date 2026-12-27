@@ -36,7 +36,7 @@
   // 保持 data.js 里的顺序：上线时间从新到旧
 
   const state = {
-    view: "rating",
+    view: "wiki",
     ratings: {},
     filters: { q: "", rarity: "", race: "", attribute: "", gender: "", alignment: "", fate_type: "", job: "" },
     wikiList: "list",   // 'list' | 'detail'
@@ -77,20 +77,31 @@
 
   /* ---------- navigation ---------- */
   function setView(v) {
+    if (v === "rating") v = "wiki";
     state.view = v;
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
-    $("#view-rating").hidden = v !== "rating";
+    $("#view-rating").hidden = true;
+    $("#btn-rating").classList.remove("active");
     $("#view-wiki").hidden = v !== "wiki";
     $("#view-timer").hidden = v !== "timer";
     $("#view-guide").hidden = v !== "guide";
-    $("#view-models").hidden = v !== "models";
-    if (v !== "models" && window.__modelsHide) window.__modelsHide();
-    if (v === "rating") renderRating();
-    else if (v === "wiki") renderWiki();
+    if (v === "wiki") renderWiki();
     else if (v === "timer" && window.__timerShow) window.__timerShow();
     else if (v === "guide" && window.__guideShow) window.__guideShow();
-    else if (v === "models" && window.__modelsShow) window.__modelsShow();
   }
+  // 个人排级（原「角色评级」）：默认隐藏，点左上角按钮才显示，再点一次或切换页签即收起
+  function openRatingPanel() {
+    state.view = "rating";
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    $("#view-wiki").hidden = true;
+    $("#view-timer").hidden = true;
+    $("#view-guide").hidden = true;
+    $("#view-rating").hidden = false;
+    const b = $("#btn-rating");
+    if (b) b.classList.add("active");
+    renderRating();
+  }
+  window.__appOpenRating = openRatingPanel;
   window.__appSetView = setView;
   function gotoDetail(id) { state.wikiList = "detail"; state.detailId = id; setView("wiki"); if (window.__v2ShowCharacter) window.__v2ShowCharacter(); }
   window.__appGotoDetail = gotoDetail;
@@ -849,8 +860,12 @@
 
   /* ---------- init ---------- */
   document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => setView(t.dataset.view)));
+  $("#btn-rating").addEventListener("click", () => {
+    if (state.view === "rating") setView("wiki");
+    else openRatingPanel();
+  });
   (async function init() {
     state.ratings = await loadRatings();
-    setView("rating");
+    setView("wiki");
   })();
 })();

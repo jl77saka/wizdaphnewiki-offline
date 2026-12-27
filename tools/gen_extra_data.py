@@ -51,47 +51,92 @@ def write_js(name, var, obj):
     print(f"written {name}: {len(s)/1024/1024:.2f} MB")
 
 # ------------------------------------------------------------------ skills
+def decode_damage(d):
+    rf = d.get("rf")
+    r2 = d.get("r2")
+    return {
+        "attack_rate": d.get("ar"), "attack_rate_both_hands": d.get("a2"),
+        "add_damage_rate": d.get("ad"), "add_critical_rate": d.get("cr"),
+        "valid_cap_parameter_value": d.get("vc"),
+        "valid_cap_parameter_value_both_hands": d.get("v2"),
+        "valid_start_parameter_value": d.get("vs"),
+        "attack_type": d.get("at"),
+        "reference_parameter": rf,
+        "reference_parameter_name": STAT_NAME.get(rf) if rf is not None else None,
+        "reference_parameter_2": r2,
+        "reference_parameter_2_name": STAT_NAME.get(r2) if r2 is not None else None,
+        "damage_type": d.get("dt"),
+        "damage_type_name": ename(ENUM.get("damage_type"), d.get("dt")),
+        "aptitude_ids": d.get("ap") or [],
+        "fixed_damage": d.get("fd"), "hit_rate": d.get("hr"),
+        "damage_count": d.get("dc"), "only_once": bool(d.get("oo")),
+        "target": d.get("tg"),
+        "target_text": ename(ENUM.get("target"), d.get("tg")),
+    }
+
+_FROM_MAP = {"d": "damage", "g": "effect_group", "a": "attack_start"}
+
+_SB_OPT = {
+    "reference_parameter": "rp", "reference_parameter_rate": "rr",
+    "abnormal_valid_start_parameter_value": "as", "abnormal_valid_cap_parameter_value": "ac",
+    "calc_reference_parameter": "cp", "calc_reference_parameter_2": "c2",
+    "calc_reference_parameter_rate": "cq", "calc_reference_parameter_rate_2": "c3",
+    "calc_valid_cap_parameter_value": "cc", "calc_valid_start_parameter_value": "cv",
+    "reference_resist": "rs",
+}
+
+def decode_sub_effect(sb, sub_kinds=None):
+    k = sb.get("k")
+    kd = EFFECT.get(str(k)) or {}
+    if sub_kinds is not None and k is not None:
+        sub_kinds.add(k)
+    params = sb.get("p") or []
+    plabels = kd.get("params") or []
+    out = {
+        "kind": k, "kind_name": kd.get("name") or f"#{k}",
+        "params": params,
+        "param_labels": [plabels[i] if i < len(plabels) else f"参数{i+1}" for i in range(len(params))],
+        "strength": sb.get("s"), "turn": sb.get("t"),
+        "target": sb.get("g"),
+        "target_text": ename(ENUM.get("target"), sb.get("g")),
+        "from": _FROM_MAP.get(sb.get("f"), sb.get("f")),
+    }
+    for long, short in _SB_OPT.items():
+        if sb.get(short) is not None:
+            out[long] = sb.get(short)
+    if sb.get("fa"):
+        out["force_apply"] = True
+    if sb.get("tr"):
+        out["target_race_ids"] = sb.get("tr")
+    if sb.get("xp"):
+        out["extension_params"] = sb.get("xp")
+    if sb.get("cs"):
+        out["child_sub_effects"] = [decode_sub_effect(c) for c in sb.get("cs") or [] if isinstance(c, dict)]
+    if sb.get("xe"):
+        out["extension_effects"] = [decode_sub_effect(c) for c in sb.get("xe") or [] if isinstance(c, dict)]
+    if isinstance(sb.get("pr"), dict) and sb.get("pr"):
+        out["param_refs"] = {str(kk): decode_sub_effect(vv) for kk, vv in sb.get("pr").items() if isinstance(vv, dict)}
+    if sb.get("sx"):
+        out["step_replace"] = [{"step": x.get("s"), "effects": [decode_sub_effect(c) for c in x.get("e") or [] if isinstance(c, dict)]} for x in sb.get("sx") or [] if isinstance(x, dict)]
+    return out
+
+def decode_action(a, sub_kinds=None):
+    return {
+        "id": a.get("i"),
+        "name": a.get("zh") or a.get("name") or "",
+        "name_jp": a.get("jp") or "",
+        "damage": [decode_damage(d) for d in a.get("dm") or []],
+        "sub_effects": [decode_sub_effect(s, sub_kinds) for s in a.get("sb") or []],
+    }
+
 def decode_skill(j):
     levels = []
     sub_kinds = set()
     for idx, lv in enumerate(j.get("lv") or []):
-        dms = []
-        for d in lv.get("dm") or []:
-            rf = d.get("rf")
-            dms.append({
-                "attack_rate": d.get("ar"), "attack_rate_both_hands": d.get("a2"),
-                "add_damage_rate": d.get("ad"), "add_critical_rate": d.get("cr"),
-                "valid_cap_parameter_value": d.get("vc"),
-                "valid_cap_parameter_value_both_hands": d.get("v2"),
-                "valid_start_parameter_value": d.get("vs"),
-                "attack_type": d.get("at"),
-                "reference_parameter": rf,
-                "reference_parameter_name": STAT_NAME.get(rf) if rf is not None else None,
-                "damage_type": d.get("dt"),
-                "damage_type_name": ename(ENUM.get("damage_type"), d.get("dt")),
-                "aptitude_ids": d.get("ap") or [],
-                "fixed_damage": d.get("fd"), "hit_rate": d.get("hr"),
-                "damage_count": d.get("dc"), "only_once": bool(d.get("oo")),
-                "target": d.get("tg"),
-                "target_text": ename(ENUM.get("target"), d.get("tg")),
-            })
-        sbs = []
-        for sb in lv.get("sb") or []:
-            k = sb.get("k")
-            kd = EFFECT.get(str(k)) or {}
-            sub_kinds.add(k)
-            params = sb.get("p") or []
-            plabels = kd.get("params") or []
-            sbs.append({
-                "kind": k, "kind_name": kd.get("name") or f"#{k}",
-                "params": params,
-                "param_labels": [plabels[i] if i < len(plabels) else f"参数{i+1}" for i in range(len(params))],
-                "strength": sb.get("s"), "turn": sb.get("t"),
-                "target": sb.get("g"),
-                "target_text": ename(ENUM.get("target"), sb.get("g")),
-                "from": sb.get("f"),
-            })
-        levels.append({
+        dms = [decode_damage(d) for d in lv.get("dm") or []]
+        sbs = [decode_sub_effect(sb, sub_kinds) for sb in lv.get("sb") or []]
+        acts = [decode_action(a) for a in lv.get("ac") or []]
+        lv_out = {
             "level": lv.get("l", idx + 1),
             "cost": lv.get("c"),
             "cost_kind": lv.get("ck"),
@@ -101,11 +146,21 @@ def decode_skill(j):
             "use_limit": lv.get("ul"),
             "hate": lv.get("ht"),
             "range_type": lv.get("rt"),
+            "skill_condition_ids": lv.get("cd") or None,
             "description": lv.get("d"),
             "name": lv.get("nm"),
             "damage": dms,
             "sub_effects": sbs,
-        })
+        }
+        if acts:
+            lv_out["actions"] = acts
+        ats = lv.get("at") or []
+        if ats:
+            lv_out["activate_timing"] = [{
+                "timing": a.get("tm"),
+                "conditions": [{"kind": c.get("k"), "kind_name": c.get("kn"), "params": c.get("p") or [], "is_reverse": bool(c.get("r"))} for c in a.get("cd") or [] if isinstance(c, dict)],
+            } for a in ats]
+        levels.append(lv_out)
     learn = [{"job": x.get("j"), "get_lv": x.get("l")} for x in (j.get("ln") or [])]
     # chain name: longest sequence of distinct action names
     chain = None
@@ -152,6 +207,11 @@ def gen_skills():
     raw = load_dir("Skill")
     skills = [decode_skill(j) for j in raw]
     skills.sort(key=lambda s: s["id"] or 0)
+    # enemy names keyed by category id (for summon effect params)
+    enemy_names = {}
+    for ej in load_dir("Enemy"):
+        if ej.get("i") is not None:
+            enemy_names[str(ej.get("i"))] = ej.get("zh") or ej.get("jp") or ""
     effect_kinds = {str(k): {"name": v.get("name"), "params": v.get("params")} for k, v in EFFECT.items()}
     out = {
         "skills": skills,
@@ -163,6 +223,11 @@ def gen_skills():
             "damage_type": ENUM.get("damage_type"),
             "target": ENUM.get("target"),
             "equipment_type": ENUM.get("equipment_type"),
+            "race": ENUM.get("race"),
+            "enemy_species": ENUM.get("enemy_species"),
+            "job": ENUM.get("job"),
+            "attribute": ENUM.get("attribute"),
+            "enemy_names": enemy_names,
         },
     }
     write_js("data_skill.js", "SKILL_DATA", out)

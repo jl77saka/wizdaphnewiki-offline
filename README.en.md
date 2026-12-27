@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-An **offline desktop / Android / iOS (PWA) encyclopedia app** built from the Chinese wiki data of *Wizardry Variants Daphne*. All character, skill, equipment and guide data, 3D models and images are bundled inside the app — no internet connection is required.
+An **offline desktop / Android / iOS (PWA) encyclopedia app** built from the Chinese wiki data of *Wizardry Variants Daphne*. All character, skill, equipment and guide data and images are bundled inside the app — no internet connection is required.
 
 ## Download
 
@@ -11,7 +11,7 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/la
 | Platform | File | Notes |
 |---|---|---|
 | Windows | `wizapp.exe` | Double-click to run. Python is NOT required; opens in your default browser |
-| Android | `wizapp-android-v1.3.apk` | Android 7.0+ (API 24); install and run (in-place update keeps local data) |
+| Android | `wizapp-android-v1.4.apk` | Android 7.0+ (API 24); install and run (in-place update keeps local data) |
 | iPhone / iPad (PWA) | [Open web app](https://jl77saka.github.io/wizdaphnewiki-offline/) | No jailbreak / signing needed: open in Safari → Share → **Add to Home Screen** |
 
 > The Android version has the same features as the Windows version. The first launch may take a few seconds while resources are unpacked.
@@ -24,14 +24,15 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/la
 
 ## Features
 
-### Character Tier List
+### Personal Tier List (Character Ratings)
+- Hidden by default — click the **个人排级** (Personal Tier List) button at the top-left of the top bar to open the panel; click again or switch tabs to close it
 - S+ / S / A / B / C tiers with **drag-and-drop** character cards
 - Click a portrait to edit / view notes: **recommended build & stat allocation** + **character review**
 - Export ratings as JSON. On Windows, default ratings are embedded; changes are saved to `ratings.json` next to the exe
 
 ### Data Viewer (wiki DataSearcherV2 style, 14 tabs)
 - **Characters**: filters by search / rarity / race / attribute / gender / alignment / fate / job
-- **Skills**: search, kind, job, source, sub-effect filters; detail includes per-level cost, power, values, and source characters
+- **Skills**: search, kind, job, source, sub-effect filters; the detail modal follows the wiki skill modal with basic info (type, damage type, job/weapon restrictions, source, summons, etc.), same-name skill switching, multi-action tabs, and a **Detailed Values table** (one row per stat × Lv1…LvN columns, identical values merged into one cell: SP cost, power·stat, threshold, two-handed power/threshold, lower threshold, hit/critical modifiers, range, attack count, and every sub-effect's value, strength, turns, heal/effect amount, application rate, resistance type, target race, etc.)
 - **Weapons / Armor**: type buttons, traits, bonus, fairy usability, max-enhance / max-material views, base-stat color comparison
 - **Fairy / Junk / Achievements / Items / Shops / Relics / Enemies / Maps / Enemy Pools / Blessings**: all wiki data pages with filters, paging and detail modals
 - Characters are sorted by release date (newest first)
@@ -42,13 +43,6 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/la
 - **Dialogue**: camp dialogues + tavern dialogues (correct replies highlighted)
 - **Gallery**: fate illustrations/avatars/full art, portraits, gacha banners and more
 - Skills, equipment, enemies, items and shops are cross-linked across pages
-
-### 3D Model Viewer
-- **Models** tab: 47 bundled game GLB models, categorized as **Characters (35) / NPCs (8) / Enemies (4)**, with category filters and Chinese/English name search
-- Free camera: drag to orbit, wheel to zoom, right-drag to pan; touch: one-finger orbit, two-finger zoom/pan
-- Camera presets (default / front / back / left / right / top), wireframe, ground grid, auto-rotate, fullscreen, PNG screenshot
-- Detail page shows triangle count, mesh/material/texture counts, file size and source filename
-- Attribution (author and CC BY 4.0 license) is shown at the bottom of the Models page
 
 ### Reward Timer (wiki DropRecorder style)
 - Near / Presets (fixed schedules + 6 areas, 112 entries) / Custom
@@ -62,11 +56,13 @@ Go to **[Releases](https://github.com/jl77saka/wizdaphnewiki-offline/releases/la
 - Collapsible groups, title search, in-page links, images, tabbers and collapsible tables are supported
 - Inline item / equipment / skill / character / enemy names open their detail pages inside the app
 
-## Model Source & Attribution
+## About the 3D Model Viewer Page
 
-The 3D models shown in the Models tab are a series of works by Sketchfab creator **fiststate** (e.g. "Tessa - Wizardry Variants Daphne" — <https://skfb.ly/pH7X7>, "Savia - Wizardry Variants Daphne" — <https://skfb.ly/pH7WU>, each model has its own Sketchfab page), licensed under **Creative Commons Attribution 4.0 (CC BY 4.0)**: <http://creativecommons.org/licenses/by/4.0/>.
+As of v1.4, the in-app **3D model viewer page has been removed**: the model files in `app/` (GLBs, thumbnails and viewer scripts) and the model source/attribution section of v1.3 were removed as well, reducing the installer from about 245 MB to about 50 MB.
 
-All model copyrights belong to their original author; this app is an unofficial offline fan guide. The same author and license attribution is shown at the bottom of the in-app Models page.
+The 3D models in earlier versions were a series of works by Sketchfab creator **fiststate** (licensed under CC BY 4.0); those models are no longer included in any version of this project or app.
+
+Separate **animation viewer** and **voice (audio) viewer** apps may be released independently in the future, apart from this guide app.
 
 ## Data Storage
 
@@ -82,7 +78,7 @@ All model copyrights belong to their original author; this app is an unofficial 
 ## Project Structure
 
 ```
-├── app/                  # Offline web app (HTML/CSS/JS, data, images, guide pages, models/ GLBs & thumbnails)
+├── app/                  # Offline web app (HTML/CSS/JS, data, images, guide pages)
 ├── server.py             # Windows local HTTP server (stdlib only, PyInstaller entry)
 ├── default_ratings.json  # Embedded default ratings (101 entries)
 ├── android/              # Android WebView shell source (MainActivity / Manifest / icon)
@@ -108,5 +104,5 @@ Using Android SDK (platform 34 / build-tools 34.0.0) and JDK 17:
 ## Data Source & Disclaimer
 
 - Data and images were scraped from the [Wizardry Variants Daphne Chinese Wiki](https://wizdaphne.huijiwiki.com) (Data namespace + main-namespace guide pages).
-- 3D models are by Sketchfab creator **fiststate**, licensed under CC BY 4.0 (see "Model Source & Attribution" above).
+- As of v1.4 no 3D models are included; models in earlier versions were by Sketchfab creator **fiststate**, licensed under CC BY 4.0 (see "About the 3D Model Viewer Page" above).
 - This is an unofficial fan-made offline tool, not affiliated with the game or the wiki. All game content, images and related materials belong to their respective rights holders; for study and personal use only.

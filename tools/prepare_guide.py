@@ -395,7 +395,6 @@ def main():
         "pages": pages,
         "groups": groups,
         "tools": [
-            {"label": "角色评级", "app": "rating", "desc": "拖动调整评级、填写推荐与评语"},
             {"label": "数据查看器", "app": "wiki:character", "desc": "角色/技能/武器/防具/妖精/杂物/成就/物品/商店/遗物/敌人/地图/敌群/加护"},
             {"label": "奖励计时器", "app": "timer", "desc": "固定宝箱与委托刷新倒计时（DropRecorder）"},
         ],
