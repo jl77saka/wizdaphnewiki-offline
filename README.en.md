@@ -62,7 +62,9 @@ As of v1.4, the in-app **3D model viewer page has been removed**: the model file
 
 The 3D models in earlier versions were a series of works by Sketchfab creator **fiststate** (licensed under CC BY 4.0); those models are no longer included in any version of this project or app.
 
-Separate **animation viewer** and **voice (audio) viewer** apps may be released independently in the future, apart from this guide app.
+Related viewers are provided separately from this guide app:
+- **Voice (audio) viewer — released**: <https://github.com/jl77saka/wvd-voice-viewer>
+- An animation viewer may be released independently in the future (not released yet)
 
 ## Data Storage
 
